@@ -21,63 +21,68 @@ one scale still red, a hundred green.
 
 ## 墨青与赤铜 · Petrol and Copper
 
-若这一鳞也是青的，便看不出手指常落在何处。若鳞鳞皆赤，也一样。
+拿起铜鱼时，最醒目的那一鳞恰好藏在指下。
 
-**铜华**是一套以配色为核心的学术视觉规范。铜鱼身上的青与赤，恰好说明了用色的分寸。翻开一页书，**墨青**从章题延续到小节标题，再到插图的轮廓。**赤铜**点出其中值得停下来细看的一处。
+**铜华**是一套以配色为核心的学术视觉规范，优先考虑屏幕阅读。两种主色取意于铜器经年的青与常拈处露出的赤。在一册讲义里，**墨青**可以贯穿各级标题和插图的轮廓。想让读者停下来细看，便点一笔**赤铜**。
 
-If that one scale had turned green, we could no longer tell where the reader's fingers rest. The same would be true if every scale were red.
+Pick up the copper fish and your fingers cover the very scale that caught your eye.
 
-**Patina** is a visual system for scholarly writing, figures and talks. The copper fish suggests both the colours and how to use them. **Petrol** leads the eye from a chapter heading through the sections to the main line of a drawing. **Copper** invites a closer look at one detail.
+**Patina** is a visual system for scholarly work, designed for reading on screen. Its two main colours echo the green patina on the fish and the warm copper showing through it. In lecture notes, **Petrol** ties chapter and section headings to the outlines in a drawing. A touch of **Copper** invites a closer look.
 
 ![墨青与赤铜 · Petrol #154956 and Copper #964722](figures/petrol-copper.svg)
 
 ## 设计原则 · Design principles
 
-**先看彼此的关系。** 一条曲线上的关键点，可以用赤铜标出。若两条曲线本来就要并排比较，便用不同颜色的等宽实线，在旁边标名。交叉处难以分辨时，再加上不同的点形。这时赤铜所指的是其中一条曲线，二者地位相同。
+**先看读者要找什么。** 浅底上画两条曲线，若要突出交点，就用墨青画线，用赤铜标出交点。若要比较两条曲线，一条用墨青，另一条用赤铜系中更深的栗棕。两条实线等宽，在线旁直接标名。若交叉处难以分辨，再加上不同的标记。
 
-**Start with the relationship.** Copper can pick out a point on a curve. When two curves are peers, use solid lines of equal width in distinct colours. Label them directly and add markers if the paths are hard to follow. Copper now identifies one curve. Both deserve equal attention.
+**What should catch the reader’s eye?** Consider two curves on a light background. To highlight where they meet, draw both in Petrol and mark the intersection in Copper. To compare them, draw one in Petrol and the other in Chestnut, a deeper shade in the Copper family. Use solid lines of equal weight and label them directly. Add distinct markers if the curves are hard to follow.
 
-**让读者认得出同一个对象。** 新建分组，用到两色或更多时，墨青和赤铜两族各取一色。并列对象再按需加入堇紫、暗金、青绿、胭脂。同一组对象换页、换底色或只截取其中一部分，都保留原来的色族和标记。譬如只画第三和第五组，就仍用堇紫和青绿。
+**换图时保留色族和标记。** 一组并列对象需要两种或更多颜色时，先从墨青、赤铜两族各取一色，再按需依次加入堇紫、暗金、青绿、胭脂四族。即使下一幅图只画第三条和第五条曲线，也沿用堇紫系和青绿系。
 
-**Keep each object recognisable.** Start a new group of two or more colours with Petrol and Copper. Add Violet, Gold, Teal and Carmine as needed for peers. Keep the family and marker for each object across panels, backgrounds and subsets. A detail showing only the third and fifth groups keeps Violet and Teal.
+**Keep each object’s colour family and marker.** When a comparison calls for two or more colours, start with one from each of the Petrol and Copper families. Add Violet, Gold, Teal and Carmine in that order as needed. If a later figure shows only curves three and five, they keep their original families, Violet and Teal.
 
-**按落笔处选色。** 章题的墨青，用在一行小字里未必容易找到。浅底正文中的短链接另用同族的孔雀青。切到夜间，链接换成湖青。若网页中的插图仍是白底，图内就仍按白底选色。
+**以局部底色为准。** 深色网页里嵌了一张白底图，图内仍按白底配色。正文里的链接还要容易从字里行间找出来。浅色页面用孔雀青，深色页面用湖青，两者都属墨青系。
 
-**Choose for the immediate surface.** Petrol works well in a large heading. A short link in running text needs to be easier to spot, so it uses Peacock from the same family on light pages and Lake on dark pages. A white figure on a dark page still takes light-surface colours.
+**Match each element to its background.** A figure on white keeps its light palette even on a dark page. Links also need to stand out from the surrounding text. Use Peacock on light pages and Lake on dark pages. Both belong to the Petrol family.
 
-[用色规范 · Colour guide](colour/README.md)　[六个色族与 39 枚命名色 · Swatches](colour/colours.csv)　[字体映射 · Math alphabets](type/math-fonts.csv)
+[用色规范 · Colour guide](colour/README.md)　[六族 39 色 · 39 swatches in six families](colour/colours.csv)　[数学字体映射 · Math font mappings](type/math-fonts.csv)
 
 ## 按需取用 · Using Patina
 
-配色、正文字体、数学字体和视觉标识可以分别采用。文章的结构与版面由文档类或网站决定，公式用什么记号由作者决定。
+配色、正文字体、数学字体和视觉标识可以分别使用。文档类或网站负责版面，数学记号由作者选择。
 
-Select colour, text fonts, math fonts and identity independently. The document class or site controls the layout. The author chooses the notation.
+You can use the palette, text fonts, math fonts and visual identity independently. Your document class or website controls the layout. You choose the notation.
 
-例如，论文已有彩色链接，只想让引用、网址和邮箱用同一种颜色。将 [patina.sty](tex/patina.sty) 放在主文件旁，在导言区加一行即可。
+### 只改链接颜色 · Link colours only
 
-If a manuscript already uses coloured links, place [patina.sty](tex/patina.sty) beside the main file and add one line to give references, URLs and email links a common colour.
+如果论文已启用 `hyperref` 的 `colorlinks` 选项，把 [patina.sty](tex/patina.sty) 与主文件放在同一目录，然后在导言区加上这一行。交叉引用、文献引用、网址和邮箱链接会统一换成孔雀青，字体和版式照旧。
+
+If your paper uses `hyperref` with `colorlinks` enabled, put [patina.sty](tex/patina.sty) beside the main `.tex` file and add this line to the preamble. Cross-references, citations, URLs and email links will appear in Peacock. Your fonts and layout stay the same.
 
 ```tex
 \usepackage[links]{patina}
 ```
 
-| 用途 · Use | 文件 · Files | 用法 · How |
-|---|---|---|
-| LaTeX | [patina.sty](tex/patina.sty) | `[color]` 只取色板，`[typography,math]` 只换字体。 / Use `[color]` for the palette or `[typography,math]` for type alone. |
-| 网页与 Markdown · Web and Markdown | [patina.css](web/patina.css) · [markdown.css](web/markdown.css) | `data-patina="color"` 只提供变量，`theme` 应用配色，`reading` 加入阅读样式。 / Choose `color` for variables, `theme` for page colours or `reading` for the full reading style. |
-| 插图 · Figures | [patina.py](figures/patina.py) · [patina.json](figures/patina.json) | 两份文件放在一起。`patina.color(1)` 只取色，`patina.style(plate=False)` 只换循环色，`patina.style()` 应用完整绘图样式。 / Keep both files together. Choose a value, a recoloured cycle or the full plot style. |
-| 演讲 · Slides | [Beamer](examples/tex/theme-switch.tex) · [THMX](office/Patina.thmx) · [POTX](office/Patina.potx) · [PPTX](office/Patina.pptx) | 沿用现有主题布局，或采用配套母版。 / Keep the host layout or use the supplied master. |
+### 其他用法 · Other uses
 
-[样品与用法 · Examples and instructions](examples/README.md)　[与 AI 协作 · Agent guide](AGENTS.md)
+| 文件 · Files | 用法 · Usage |
+|---|---|
+| **LaTeX**<br>[patina.sty](tex/patina.sty) | 默认应用配色 · Apply the colour scheme by default<br>`[color]` 只提供命名色 · Named colours only<br>`[typography,math]` 只换正文与数学字体 · Text and math fonts only |
+| **Web**<br>[patina.css](web/patina.css) · [Markdown](web/markdown.css) | `data-patina="color"` 只提供颜色变量 · CSS variables only<br>`data-patina="theme"` 应用配色 · Apply the colour scheme<br>`data-patina="reading"` 加入屏读字体 · Include fonts for on-screen reading |
+| **Matplotlib**<br>[patina.py](figures/patina.py) · [patina.json](figures/patina.json)<br>`import patina as p` | 两个文件放在同一目录 · Keep both files together<br>`p.color(1)` 取第一种并列色 · First colour in the series<br>`with p.style(plate=False):` 只换循环色 · Change only the colour cycle<br>`with p.style():` 应用整套绘图样式 · Apply the full plot style |
+| **Beamer**<br>[主题示例 · Example](examples/tex/theme-switch.tex) | 在 `\usetheme` 后加载 `\usepackage{patina}`，沿用原主题的布局。<br>Load `\usepackage{patina}` after `\usetheme` to keep your theme’s layout. |
+| **Office** | [主题 · Theme](office/Patina.thmx)　[模板 · Template](office/Patina.potx)　[演示样品 · Sample slides](office/Patina.pptx) |
 
-下载后，可在浏览器中离线打开三件工具，分别用于[按用途取色](colour/guide.html)、[比较色差与色觉模拟](colour/palette.html)和[查看连续色带](colour/scales.html)。
+[样品与用法 · Examples and instructions](examples/README.md)　[下载 PDF 样品集 · Download PDF samples](https://github.com/GauSyu/Patina/releases/latest/download/Patina-samples.zip)　[与 AI 协作 · Agent guide](AGENTS.md)
 
-After downloading, open the HTML files locally to [choose a colour by use](colour/guide.html), [compare swatches under different viewing conditions](colour/palette.html) or [explore continuous scales](colour/scales.html).
+下载并解压[项目源码](https://github.com/GauSyu/Patina/archive/refs/heads/main.zip)后，可在浏览器中离线[按用途取色](colour/guide.html)、[比较色差并模拟不同色觉](colour/palette.html)，或[查看连续色带](colour/scales.html)。
+
+[Download and unzip the source files](https://github.com/GauSyu/Patina/archive/refs/heads/main.zip), then open the HTML files in your browser to [choose colours by use](colour/guide.html), [compare swatches and simulate colour vision deficiencies](colour/palette.html) or [explore continuous colour scales](colour/scales.html). All three tools work offline.
 
 ## 署名与许可 · Credits and licensing
 
 **GauSyu · 铜华 Patina**　[许可范围与样品出处 · Terms and sources](LICENSE.md)
 
-代码、模板和配色数据采用 [MIT](LICENSES/MIT.txt)。设计说明、原创图示和学术样品采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)。镇纸与图标可随模板和成品使用。卷首图、题诗及英译保留权利。
+代码、模板和配色数据采用 [MIT 许可](LICENSES/MIT.txt)。设计说明、原创图示和学术样品采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)。镇纸与图标可随铜华模板、改编模板及用它们制作的作品一同分发。作者保留卷首图、题诗及其英译的全部权利。
 
-The [MIT License](LICENSES/MIT.txt) covers code, templates and colour data. The design text, original illustrations and academic examples use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may use the paperweight and icons with templates and finished works. Rights in the opening image, poem and English translation are reserved.
+The [MIT License](LICENSES/MIT.txt) covers code, templates and colour data. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers the design guide, original illustrations and academic examples. You may distribute the paperweight and icons as part of Patina templates, adaptations of those templates and works made with them. The author reserves all rights to the opening image, the poem and its English translation.
