@@ -1,0 +1,34 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[color,typography]{patina}
+\usepackage{tabularx,hyperref}
+\hypersetup{hidelinks}
+\pagestyle{empty}
+\newcommand{\area}[1]{\par\vspace{18pt}{\large\sffamily\PatinaCJKHead\color{patina-primary}#1\par}\smallskip{\color{patina-guide}\hrule}\medskip}
+\newcommand{\entry}[3]{%
+ \begin{tabularx}{\linewidth}{@{}p{29mm}@{\hspace{4mm}}X@{}}
+ {\color{patina-muted}#1}&\textbf{#2}\par #3
+ \end{tabularx}\par\medskip}
+\begin{document}
+\setlength{\parindent}{0pt}\linespread{1.18}\selectfont
+{\fontsize{28}{34}\selectfont\color{patina-primary}姓名\quad Name Surname\par}
+\medskip
+Department of Mathematics \quad University Name\par
+\href{mailto:name@example.org}{name@example.org}\quad
+{\color{patina-accent}\url{https://example.org}}\par
+\area{研究方向\quad Research interests}
+Research area, current question and methods.
+\area{任职与教育\quad Appointments and education}
+\entry{YYYY--present}{Position, institution}{Department and research group}
+\entry{YYYY--YYYY}{Ph.D. in Mathematics, institution}{Dissertation title and advisor}
+\area{代表作\quad Selected publications}
+\entry{YYYY}{Article title}{Author list in publication order. \emph{Journal name}, volume, page range.}
+\entry{YYYY}{Preprint title}{Author list. Repository identifier and version.}
+\area{报告\quad Selected talks}
+\entry{YYYY / MM}{Title of the invited talk}{Seminar or conference, host institution, city}
+\area{教学\quad Teaching}
+\entry{YYYY--YYYY}{Course title}{Level, role and institution}
+\area{学术服务\quad Service}
+\entry{YYYY--YYYY}{Role}{Programme or organisation}
+\end{document}

@@ -1,0 +1,70 @@
+\usepackage[pagebackref]{hyperref}
+\usepackage{zref-clever}
+
+% Keep the manuscript commands intact. Choose their two colours here.
+\colorlet{LinkColor}{patina-reference}
+\colorlet{NotaColor}{patina-target}
+\hypersetup{colorlinks=true,allcolors=LinkColor,bookmarksnumbered=true,pdfstartview={FitBH null}}
+\NewDocumentCommand{\concept}{m}{\textbf{#1}}
+\NewDocumentCommand{\nota}{m}{{\color{NotaColor}#1}}
+\NewDocumentCommand{\nocolor}{m}{{\normalcolor #1}}
+
+\numberwithin{equation}{section}
+\mathtoolsset{showonlyrefs}
+\zcsetup{cap,abbrev,nameinlink}
+\newkeytheorem{lemma}[sharenumber=equation]
+\DeclareMathOperator{\Spec}{Spec}
+
+\DeclareMathOperator{\Idem}{Idem}
+\title{Henselian local rings}
+\author{Xu Gao}
+\date{}
+\hypersetup{pdftitle={Henselian local rings, section 4},pdfauthor={Xu Gao}}
+
+\begin{document}
+\setcounter{section}{3}
+\section{Correspondence of idempotents}\label{sec:idem}
+Let $(R,\mathfrak m,\kappa)$ be a local ring. For any finite $R$-algebra $A$, write $\bar A=A/\mathfrak m A$. Recall that an element $a$ of $A$ is said to be \concept{idempotent} if $a^2=a$. Use $\nota{\Idem(\nocolor{A})}$ to denote the set of idempotents in $A$.
+
+The canonical map $A\to\bar A$ maps idempotents to idempotents. Hence we have a canonical map
+\[
+  \nota{\Phi}\colon\Idem(A)\longrightarrow\Idem(\bar A).
+\]
+
+\begin{lemma}\label{lem:injective}
+The canonical map $\Phi$ is injective.
+\end{lemma}
+\begin{proof}
+Suppose $a,b$ are two idempotents in $A$ such that $\bar a=\bar b$. Note that
+\[
+ \begin{aligned}
+ (a-b)^3&=a^3-3a^2b+3ab^2-b^3\\
+        &=a-3ab+3ab-b=a-b.
+ \end{aligned}
+\]
+Hence $(a-b)\bigl(1-(a-b)^2\bigr)=0$.
+Since $a-b\in\mathfrak m A\subseteq\mathfrak n$ for any maximal ideal $\mathfrak n$ of $A$, we can conclude that $1-(a-b)^2$ is a unit. Hence $a=b$.
+\end{proof}
+
+In view of \zcref{lem:injective}, it remains to study surjectivity.
+We have the following geometric interpretation of the set $\Idem(A)$.
+
+\begin{lemma}\label{lem:clopen}
+Let $A$ be a ring. The map $a\mapsto D(a)$ gives a one-to-one correspondence between $\Idem(A)$ and the set of clopen subsets of $\Spec(A)$.
+\end{lemma}
+\begin{proof}
+For an idempotent $a$, $D(1-a)$ is precisely the complement of $D(a)$.
+Conversely, on a clopen subset and its complement the constant sections $1$ and $0$ glue to a unique idempotent. These constructions are inverse.
+\end{proof}
+By \zcref{lem:clopen}, we can translate $\Phi$ into geometric terms. Put $X=\Spec(A)$ and $X_s=\Spec(\bar A)$ for our finite $R$-algebra.
+\[
+ \begin{tikzcd}[column sep=4em,row sep=1.7em]
+ \Idem(A)\arrow[r,"\Phi"]\arrow[d,"\sim"'] &
+ \Idem(\bar A)\arrow[d,"\sim"]\\
+ \mathcal P(\pi_0(X))\arrow[r,"\phi^*"'] &
+ \mathcal P(\pi_0(X_s))
+ \end{tikzcd}
+\]
+Both rings have finitely many maximal ideals. Since each connected component contains a closed point, there are only finitely many components. Hence they are clopen, and every union of components is clopen. Thus $\Phi$ is precisely pullback by the map
+$\phi\colon\pi_0(X_s)\to\pi_0(X)$. Consequently, $\Phi$ is bijective if and only if $\phi$ is bijective.
+\end{document}

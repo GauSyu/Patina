@@ -1,0 +1,12 @@
+/* The figure sits above the existing rule. The host keeps its footer links. */
+.patina article:has(> .paperweight) + footer,
+.patina .paperweight + footer {margin-top:0}
+.patina .paperweight {
+  position:relative;width:30%;aspect-ratio:1408 / 256;flex:none;margin:1.6rem auto 0;
+  background:url("paperweight.svg") center / contain no-repeat;
+  /* Align the flat base, four SVG units above the edge, with the rule centre. */
+  transform:translateY(calc(1.5625% + .5px));pointer-events:none;z-index:1;
+}
+@media (max-width:540px), (orientation:landscape) and (pointer:coarse) and (max-height:540px) {
+  .patina .paperweight {width:calc(100% / 3);margin-top:1.3rem}
+}

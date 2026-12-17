@@ -1,0 +1,39 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{patina-plot}[2026/12/17 Patina PGFPlots]
+\RequirePackage{patina}
+\RequirePackage{pgfplots}
+\usetikzlibrary{plotmarks}
+\pgfdeclareplotmark{patinahex}{\pgfpathmoveto{\pgfpointpolar{30}{\pgfplotmarksize}}\foreach \a in {90,150,210,270,330}{\pgfpathlineto{\pgfpointpolar{\a}{\pgfplotmarksize}}}\pgfpathclose\pgfusepath{stroke}}
+% Bare paths use six colours. The marked cycle adds eight shapes.
+\def\patina@cycle#1#2{%
+\pgfplotscreateplotcyclelist{#1 curves}{
+patina-#2peer-petrol,solid\\
+patina-#2peer-copper,solid\\
+patina-#2peer-violet,solid\\
+patina-#2peer-gold,solid\\
+patina-#2peer-teal,solid\\
+patina-#2peer-carmine,solid\\
+}
+\pgfplotscreateplotcyclelist{#1}{
+patina-#2peer-petrol,solid,mark=o\\
+patina-#2peer-copper,solid,mark=square\\
+patina-#2peer-violet,solid,mark=diamond\\
+patina-#2peer-gold,solid,mark=triangle\\
+patina-#2peer-teal,solid,mark=triangle,mark options={rotate=180,solid}\\
+patina-#2peer-carmine,solid,mark=+\\
+patina-#2peer-petrol,solid,mark=x\\
+patina-#2peer-copper,solid,mark=patinahex\\
+}}
+\patina@cycle{patina}{}
+\patina@cycle{patina night}{night-}
+\pgfplotsset{patina focus/.style={line width=1.9pt,mark size=2.8pt}}
+\pgfplotsset{patina/.style={cycle list name=patina curves,patina marks/.style={cycle list name=patina},axis lines=left,axis line style={patina-line},
+tick style={patina-line},ticklabel style={patina-muted},legend style={draw=none,fill=patina-paper,text=patina-ink},
+label style={text=patina-ink},title style={text=patina-primary},
+every axis plot/.append style={line width=1.1pt,mark size=2.2pt,mark options={solid}}}}
+% This opt-in assumes the entire host figure is on dark paper.
+\pgfplotsset{patina night/.style={patina,cycle list name=patina night curves,patina marks/.style={cycle list name=patina night},
+axis line style={patina-night-line},tick style={patina-night-line},
+ticklabel style={text=patina-night-muted},label style={text=patina-night-ink},
+title style={text=patina-night-primary},legend style={draw=none,fill=patina-night-paper,text=patina-night-ink}}}
+\endinput

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>镜中失去的方向</title>
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 64x64" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="identity.css">
+<link rel="stylesheet" href="body.css">
+<link rel="stylesheet" href="math.css">
+<link rel="stylesheet" href="colors.css">
+<script defer src="reader.js"></script>
+</head><body class="patina" data-prose="reading">
+<main>
+<header><a href="home.html">阅读札记</a>
+<div class="actions screen-only"><label>外观 <select data-setting="mode"><option value="auto">跟随系统</option><option value="light">日间</option><option value="dark">夜间</option></select></label>
+<label>正文 <select data-setting="prose"><option value="reading">宋体与衬线</option><option value="mixed">中黑西衬</option><option value="sans">无衬线</option></select></label></div>
+</header>
+<article>
+<div class="reading-copy">
+<div class="meta">01　/　Symmetry and measurement</div>
+<h1>镜中失去的方向</h1>
+<p class="deck" lang="en"><i>What the mirror reverses</i></p>
+<p>把一张写了字的薄纸举到窗前，翻过来。每一笔的长度都没有变，你却一眼就看出字是反的。我们凭什么认出这个差别？</p>
+<p>先把字简化成三个点。从 <math><mi>p</mi></math> 出发，经过 <math><mi>q</mi></math> 和 <math><mi>r</mi></math> 回到原处。沿第一条边向前看，第三个点在你的哪一侧？</p>
+<figure><div class="plate"><img width="505" src="mirror.svg" alt="两个镜像三角形都按 p、q、r 的次序走。左图逆时针，右图顺时针。"></div>
+<figcaption>图 1　步长相同，转向相反。</figcaption></figure>
+<h2>给记录添一个符号</h2>
+<p>把起点放在 <math><mi>p</mi></math>，用两列分别记录从它指向另外两点的位移。保留计算结果的正负号。</p>
+<div class="display" tabindex="0" role="region" aria-label="Signed area">
+<math display="block"><mi>A</mi><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>,</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>det</mi><mo>[</mo><mi>q</mi><mo>−</mo><mi>p</mi><mo>,</mo><mi>r</mi><mo>−</mo><mi>p</mi><mo>]</mo><mo>.</mo></math>
+</div>
+<p>沿竖直的虚线翻转，两个位移的水平分量都变号。算式的第一行因此变号，左图的正值就变成了右图的负值。</p>
+<aside><strong class="accent">再走一次</strong>　让纸留在原处，改从 <math><mi>q</mi></math> 出发，经 <math><mi>r</mi></math>、<math><mi>p</mi></math> 回来。这一次，符号会变吗？</aside>
+<details><summary>看推算</summary><p>取 <math><mi>u</mi><mo>=</mo><mi>q</mi><mo>−</mo><mi>p</mi></math>、<math><mi>v</mi><mo>=</mo><mi>r</mi><mo>−</mo><mi>p</mi></math>，新的两列是 <math><mi>v</mi><mo>−</mo><mi>u</mi></math> 和 <math><mo>−</mo><mi>u</mi></math>，所以符号不变。</p>
+<div class="display" tabindex="0" role="region" aria-label="Derivation"><math display="block"><mi>det</mi><mo>[</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo>,</mo><mo>−</mo><mi>u</mi><mo>]</mo><mo>=</mo><mo>−</mo><mi>det</mi><mo>[</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo>]</mo><mo>=</mo><mi>det</mi><mo>[</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>]</mo></math></div></details>
+</div>
+<div class="paperweight" id="end" aria-hidden="true"></div>
+</article>
+<footer><a href="home.html">返回首页</a><span>01　/　阅读札记</span></footer>
+</main></body></html>

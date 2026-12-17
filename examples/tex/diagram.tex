@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=1]
+\draw[patina-muted,densely dashed] (0,-.4)--(0,3.3);
+\foreach \d/\i in {-1/petrol,1/copper}{
+  \begin{scope}[xscale=\d]
+    \coordinate (p) at (4.9,0);\coordinate (q) at (1,0);\coordinate (r) at (3.95,2.85);
+    \fill[patina-family-\i-field] (p)--(q)--(r)--cycle;
+    \draw[patina-peer-\i,very thick] (p)--(q)--(r)--cycle;
+    \foreach \a/\b in {p/q,q/r,r/p}{
+      \draw[patina-peer-\i,very thick,-stealth] (\a)--($ (\a)!.57!(\b) $);
+    }
+    \node[below] at (p) {$p$};\node[below] at (q) {$q$};\node[above] at (r) {$r$};
+  \end{scope}
+}
+\end{tikzpicture}

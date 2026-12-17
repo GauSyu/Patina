@@ -1,0 +1,3 @@
+/* Only native MathML. Leave the font tables of KaTeX and MathJax alone. */
+.patina math {font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}
+.patina[data-math="system"] math {font-family:math}

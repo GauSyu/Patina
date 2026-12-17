@@ -1,0 +1,10 @@
+% !TeX program = xelatex
+% Keep the labels inside the area left after the native pad cover trim.
+\documentclass[border={19bp 39bp 19bp 39bp}]{standalone}
+\usepackage[color,typography,math,cjk=false]{patina}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\begin{document}
+\tikzset{every node/.style={text=patina-ink,font=\large},every path/.style={line width=1.1pt}}
+\input{diagram.tex}
+\end{document}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面积相同，方向也相同吗？ · 正文</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../patina.css"><link rel="stylesheet" href="../markdown.css"><link rel="stylesheet" href="example.css">
+</head>
+<body data-patina="reading">
+<main>
+<nav aria-label="读法"><div><a href="article.html" aria-current="page">正文</a><a href="sheet.html">横表</a><a href="mindmap.html">导图</a></div>
+<select aria-label="外观"><option value="auto">跟随系统</option><option value="light">日间</option><option value="dark">夜间</option></select></nav>
+<h1>面积相同，方向也相同吗？</h1>
+<article class="patina-md" data-view="article">
+<p>在透明纸上画一个正方形，沿边界逆时针描一圈。把纸左右翻过来，正方形仍占原来那么大的地方，箭头却改了方向。</p>
+<h2 id="单位正方形">单位正方形</h2>
+<ul>
+<li><strong>剪切</strong>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y)\mapsto(x+y,y)</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\det A=1</annotation></semantics></math></li>
+<li>面积不变，仍逆时针</li>
+</ul></li>
+<li><strong>横向拉伸</strong>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y)\mapsto(2x,y)</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\det A=2</annotation></semantics></math></li>
+<li>面积加倍，仍逆时针</li>
+</ul></li>
+<li><strong>左右翻转</strong>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y)\mapsto(-x,y)</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\det A=-1</annotation></semantics></math></li>
+<li>面积不变，改为<strong>顺时针</strong></li>
+</ul></li>
+<li><strong>投影到横轴</strong>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y)\mapsto(x,0)</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\det A=0</annotation></semantics></math></li>
+<li>压成线段，无绕行方向</li>
+</ul></li>
+</ul>
+<p>剪切和左右翻转给出同样的面积。若把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\det A</annotation></semantics></math> 换成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|\det A|</annotation></semantics></math>，就恰好抹去了区分二者的那个负号。</p>
+
+</article>
+<div class="paperweight" aria-hidden="true"></div>
+<footer><span>铜华　Patina</span><a href="square.md">Markdown</a></footer>
+</main>
+<script>
+const select = document.querySelector("select");
+const update = () => {
+  document.body.dataset.mode = select.value;
+  for (const link of document.querySelectorAll("nav a")) link.search = select.value==="auto" ? "" : "?mode="+select.value;
+};
+const mode = new URLSearchParams(location.search).get("mode");
+if (mode === "dark" || mode === "light") select.value = mode;
+select.addEventListener("change", update);
+update();
+</script></body></html>

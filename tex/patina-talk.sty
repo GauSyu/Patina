@@ -1,0 +1,50 @@
+% Generated from the Patina PPTX master by tools/talk.py.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{patina-talk}[2026/12/13 Patina projection layouts]
+\RequirePackage{patina}
+\RequirePackage{tikz}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+\setbeamercolor{normal text}{fg=patina-ink,bg=patina-paper}
+\setbeamercolor{structure}{fg=patina-primary}
+\setbeamercolor{alerted text}{fg=patina-accent}
+\setbeamerfont{frametitle}{family=\sffamily,size=\Large,series=\bfseries}
+\setbeamercolor{frametitle}{fg=patina-primary,bg=patina-paper}
+\setbeamersize{text margin left=11mm,text margin right=11mm}
+\newcommand{\PatinaSlide}[2]{%
+  {\setbeamercolor{background canvas}{bg=#1}%
+   \frame[plain]{\begin{tikzpicture}[remember picture,overlay]#2\end{tikzpicture}}}}
+\newcommand{\PatinaText}[9][west]{%
+  \node[anchor=#1,inner sep=0pt,outer sep=0pt,text width=#4mm,align=#5,
+    font={\hyphenpenalty=10000\relax\sffamily#6\fontsize{#7bp}{\dimexpr #7bp*5/4\relax}\selectfont},text=#8]
+    at ([xshift=#2mm,yshift=-#3mm]current page.north west) {\strut #9\strut};}
+\newcommand{\PatinaImage}[5]{%
+  \node[anchor=center,inner sep=0pt,outer sep=0pt]
+    at ([xshift=#1mm,yshift=-#2mm]current page.north west)
+    {\begin{adjustbox}{max width=#3mm,max height=#4mm}#5\end{adjustbox}};}
+\RequirePackage{adjustbox}
+\newcommand{\PatinaOpening}[2]{%
+  \PatinaSlide{patina-primary}{%
+    \PatinaText[south west]{11}{40.5}{138}{left}{\bfseries}{24.5669}{patina-paper}{#1}%
+    \PatinaText[north west]{11}{46.25}{138}{left}{\mdseries}{12.2835}{patina-wash}{#2}%
+  }}
+\newcommand{\PatinaFigure}[3]{%
+  \PatinaSlide{patina-paper}{%
+    \PatinaText{11}{12.25}{138}{left}{\bfseries}{16.5354}{patina-primary}{#1}%
+    \PatinaImage{80}{42.5}{111.25}{46.25}{#2}%
+    \PatinaText{11}{74.875}{138}{left}{\mdseries}{10.8661}{patina-accent}{#3}%
+  }}
+\newcommand{\PatinaArgument}[4]{%
+  \PatinaSlide{patina-paper}{%
+    \PatinaText{11}{12.25}{138}{left}{\bfseries}{16.5354}{patina-primary}{#1}%
+    \PatinaText{11}{30.125}{138}{left}{\mdseries}{11.811}{patina-ink}{#2}%
+    \PatinaText{11}{48.375}{138}{center}{\mdseries}{14.6457}{patina-ink}{#3}%
+    \PatinaText{11}{74.875}{138}{left}{\mdseries}{10.8661}{patina-accent}{#4}%
+  }}
+\newcommand{\PatinaQuestion}[2]{%
+  \PatinaSlide{patina-paper}{%
+    \PatinaText{11}{32.4375}{138}{left}{\bfseries}{18.4252}{patina-primary}{#1}%
+    \PatinaText{11}{53.75}{138}{left}{\mdseries}{12.2835}{patina-accent}{#2}%
+  }}
+\endinput

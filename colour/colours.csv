@@ -1,0 +1,40 @@
+﻿family,name,zh,en,sRGB,OKLCH L,OKLCH C,OKLCH h
+petrol,mist,雾青,Mist,#DBE8EC,0.9224,0.01494,218.05472
+petrol,ice-blue,冰青,Ice Blue,#7ECBE1,0.80002,0.08208,218.01983
+petrol,lake,湖青,Lake,#2694AE,0.61852,0.10118,217.89385
+petrol,smoke,烟青,Smoke,#4E8FA1,0.61386,0.07171,217.88088
+petrol,peacock,孔雀青,Peacock,#007A92,0.53487,0.09606,217.91887
+petrol,petrol,墨青,Petrol,#154956,0.37765,0.0576,217.85914
+petrol,iron,铁青,Iron,#293A3F,0.33575,0.02369,217.84307
+petrol,ink,墨黑,Ink,#131D20,0.22247,0.01551,218.21638
+copper,apricot-white,杏白,Apricot White,#FEE8DF,0.94626,0.02703,43.65442
+copper,pale-copper,浅铜,Pale Copper,#EBAD93,0.79918,0.08159,43.73342
+copper,persimmon,柿红,Persimmon,#D67042,0.65419,0.14169,43.77532
+copper,clay,陶褐,Clay,#B17F6A,0.64095,0.06962,43.72565
+copper,worn-copper,旧铜,Worn Copper,#88695C,0.54806,0.04465,43.85742
+copper,red-ochre,赭红,Red Ochre,#B14500,0.52994,0.15479,43.77251
+copper,copper,赤铜,Copper,#964722,0.49216,0.11735,43.76659
+copper,chestnut,栗棕,Chestnut,#633019,0.37223,0.0815,43.7176
+copper,dark-tea,焦茶,Dark Tea,#332722,0.28493,0.02028,43.77904
+gold,paper-white,纸白,Paper White,#FAF9F5,0.98177,0.00539,95.09855
+gold,buff,米黄,Buff,#ECE6CF,0.92355,0.03117,94.90526
+gold,wheat,麦黄,Wheat,#A5965B,0.67266,0.08052,95.5532
+gold,old-gold,暗金,Old Gold,#7C6700,0.51885,0.10652,94.9271
+gold,black-gold,乌金,Black Gold,#3E3822,0.34067,0.03628,94.67379
+teal,porcelain,瓷白,Porcelain,#F0F6F5,0.96834,0.0065,185.27339
+teal,seafoam,水绿,Seafoam,#CDECE7,0.91927,0.03313,184.86107
+teal,celadon,青瓷,Celadon,#B0CFCA,0.83029,0.03382,184.73079
+teal,ash-green,灰青,Ash Green,#97B0AC,0.737,0.02816,184.89191
+teal,turquoise,松石,Turquoise,#5DACA2,0.69105,0.07976,184.96542
+teal,teal,青绿,Teal,#007F75,0.53642,0.09442,185.24401
+teal,slate-green,松灰,Slate Green,#476460,0.47911,0.03474,185.50692
+teal,pine,松柏,Pine,#1F3D39,0.33524,0.03683,184.64132
+violet,lilac,丁香,Lilac,#EAE2FB,0.92657,0.03459,300.30031
+violet,wisteria,藤紫,Wisteria,#9785BA,0.65239,0.07997,299.76796
+violet,iris,鸢尾紫,Iris,#8058BC,0.54935,0.1527,299.85632
+violet,violet,堇紫,Violet,#6F559A,0.50657,0.10941,299.89155
+violet,deep-violet,黛紫,Deep Violet,#3B3449,0.3413,0.03728,299.70445
+carmine,cherry-blossom,樱粉,Cherry Blossom,#FBDFE2,0.9274,0.03113,10.35245
+carmine,dusty-rose,豆沙,Dusty Rose,#B3747D,0.62759,0.08017,10.29376
+carmine,carmine,胭脂,Carmine,#924151,0.48552,0.11019,9.78483
+carmine,rosewood,紫檀,Rosewood,#493235,0.34489,0.03373,10.33317

@@ -1,0 +1,42 @@
+% A free-standing picture. Its bounds follow the branches and labels.
+\begin{tikzpicture}[x=1pt,y=1pt,
+  every node/.style={text=patina-ink,inner sep=0pt,outer sep=0pt},
+  mainbranch/.style={draw=patina-primary,line width=1.35pt,line cap=round},
+  twig/.style={draw=patina-primary,line width=.88pt,line cap=round},
+  kindlabel/.style={font=\PatinaCJKHead,text=patina-primary},
+  smalltype/.style={font=\small\sffamily,text=patina-muted},
+  leafname/.style={font=\large\PatinaCJKHead,text=patina-primary}]
+  \draw[mainbranch] (-43,0) -- (-157,0);
+  \draw[twig] (-157,0) .. controls (-191,0) and (-165,91) .. (-202,91);
+  \draw[twig] (-157,0) .. controls (-191,0) and (-165,-91) .. (-202,-91);
+  \fill[patina-primary] (-157,0) circle[radius=2.25pt];
+  \draw[mainbranch] (39,15) .. controls (87,28) and (73,91) .. (118,91) -- (202,91);
+  \draw[mainbranch] (39,-15) .. controls (87,-28) and (73,-91) .. (118,-91) -- (202,-91);
+  \node[kindlabel] at (-105,14) {保持定向};
+  \node at (-105,-15) {$\det A>0$};
+  \node[kindlabel] at (156,105) {反转定向};
+  \node at (156,76) {$\det A<0$};
+  \node[kindlabel] at (156,-77) {面积为零};
+  \node at (156,-106) {$\det A=0$};
+
+  \filldraw[fill=patina-wash,draw=patina-primary,line width=1.1pt] (0,0) circle[radius=43pt];
+  \node[font=\LARGE,text=patina-primary] at (0,5) {$\det A$};
+  \node[smalltype] at (0,-15) {行列式};
+  \node at (0,107) {\SquareImage[39pt]{0}};
+  \node[smalltype] at (0,62) {单位正方形};
+  \draw[patina-muted] (0,52) -- (0,43);
+  \draw[patina-muted] (0,-43) -- (0,-72);
+  \node[kindlabel] at (0,-89) {面积倍率};
+  \node[font=\large] at (0,-111) {$|\det A|$};
+
+  \foreach \xx/\yy/\id/\titletext/\val/\expr in {
+   -270/91/1/剪切/1/{x+y,y},
+   -270/-91/2/横向拉伸/2/{2x,y},
+    270/91/3/左右翻转/-1/{-x,y},
+    270/-91/4/投影到 $x$ 轴/0/{x,0}}{
+    \node[leafname] at (\xx,\yy+58) {\titletext};
+    \node at (\xx,\yy+9) {\SquareImage[43pt]{\id}};
+    \node at (\xx,\yy-39) {$(x,y)\mapsto(\expr)$};
+    \node[text=patina-primary] at (\xx,\yy-60) {$\det A=\val$};
+  }
+\end{tikzpicture}

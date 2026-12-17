@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>铜华 · 用色规范</title><link rel="icon" href="@@ICON@@">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;scroll-padding-top:7rem;--book:Georgia,"Songti SC",serif;--mono:"SF Mono",Menlo,monospace}
+:root.dark{color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--text);font:1rem/1.78 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif;overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:3;background:var(--paper)}
+header>div,main,footer{width:min(92%,1104px);margin:auto}
+header>div,.flex,.ctrl,.bar,.key,.values,label,.jump{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+header>div,.flex,.bar{justify-content:space-between}
+header>div{border-bottom:1px solid var(--structure);padding:.83rem 0}.brand{font:600 1.32rem/1.38 var(--book);letter-spacing:.08em;color:var(--structure);white-space:nowrap}
+.brand small{font:500 .81rem/1.35 var(--mono);letter-spacing:.16em;margin-left:.74rem}
+h1,h2,h3,p,dl,dd,figure{margin:0}h1,h2,h3{font:600 1.85rem/1.38 var(--book);color:var(--structure);text-wrap:balance}
+h1{font-size:clamp(2.25rem,4vw,3.35rem);letter-spacing:.045em}h3{font-size:1.16rem}
+strong{font-weight:600}a{color:var(--inlineReference);text-underline-offset:.22em}a:hover,summary:hover{color:var(--inlineTarget)}
+.ctrl{gap:.33rem}button,select{border:1px solid var(--secondary);border-radius:3px;padding:.35em .77em;color:var(--text);background:var(--paper);font:inherit;font-size:.89rem;line-height:1.62;cursor:pointer;min-width:0;max-width:100%}button[aria-pressed=true]{background:var(--structure);color:var(--paper);border-color:var(--structure)}button:hover,select:hover{outline:1px solid var(--structure)}
+:focus-visible{outline:2px solid var(--inlineTarget);outline-offset:3px}label{gap:.45em;color:var(--secondary);font-size:.94rem;min-width:0;max-width:100%}
+label select{font-size:1em}#peer-choices label{gap:.28em;padding:.3rem;cursor:pointer}input[type=checkbox]{accent-color:var(--structure);margin:0;width:1em;height:1em}
+.kicker{font:500 .8rem/1.5 var(--mono);letter-spacing:.105em;color:var(--inlineTarget);margin:0 0 .63rem}.lead{font:400 1.19rem/1.71 var(--book);margin:.84rem 0 0;max-width:48em}
+.sub,figcaption,.foot,.intro a,.links,.jump{font-size:.9rem;color:var(--secondary)}.jump{gap:.36rem 1.25rem}
+#body>section,.intro{padding:2.65rem 0;border-bottom:1px solid var(--rule)}
+.intro{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);gap:3.05rem;align-items:center;padding:2.15rem 0}
+.headmarks{display:flex;height:6px;margin:1rem 0 1.42rem;gap:4px}.headmarks i{display:block;flex:8;background:var(--structure)}.headmarks i:last-child{flex:1;background:var(--accent)}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:.72rem 1rem;margin:1rem 0}
+.keys select{width:100%}.keys label{display:block}.keys span{display:block;margin-bottom:.2rem}
+.pair{display:flex;align-items:center;gap:.68rem;flex-wrap:wrap}.type{font:1.25rem/1.55 Georgia,"Times New Roman",serif}.specimen{padding:1.25rem 1.1rem;min-height:5rem;display:block;box-shadow:inset 0 0 0 1px var(--rule)}
+#choice{display:grid;gap:.7rem}#answer{margin-top:.84rem}.pick{padding:0;display:inline-flex;align-items:center;justify-content:flex-start;gap:.58rem;border:0;text-align:left;background:transparent;min-height:2.1rem}
+.pick:hover{outline:none;text-decoration:underline;text-underline-offset:.2em}.chip{width:1.25rem;height:1.25rem;display:inline-block;flex:none;background:var(--c);border-radius:50%;box-shadow:0 0 0 .65px var(--secondary) inset}
+.pick code,code,.number{font:400 .84rem/1.55 var(--mono);font-variant-numeric:tabular-nums}code{color:var(--secondary)}
+.textblock{display:grid;grid-template-columns:minmax(7.9rem,21%) 1fr;gap:1.24rem;margin:1.14rem 0 0}.textblock dt{font-family:var(--book);font-weight:600;color:var(--structure);font-size:1.08rem}.textblock dd{max-width:47em}
+.bar{margin:1rem 0 .7rem}.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.8rem;margin-top:1.15rem}.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin:1rem 0}
+.cell{border-top:1px solid var(--rule);padding-top:.65rem}.cell .sample{display:block;font:600 1.2rem/1.42 var(--book);padding:1rem .76rem;margin:.4rem 0 .6rem}
+table{width:100%;border-collapse:collapse;margin-top:1rem;line-height:1.6;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--rule);padding:.49rem .35rem;text-align:left;vertical-align:middle}th{font-weight:500;color:var(--secondary);font-size:.88rem}td{font-size:.95rem}td:first-child,th:first-child{padding-left:0}
+tbody tr:last-child td{border-bottom:0}.fieldlabel{display:inline-block;border:2px solid var(--line);flex-shrink:0;white-space:nowrap;font-family:var(--book);padding:.32rem .67rem}
+.pat{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.stroke{display:flex;min-width:1.4rem;flex:1;align-items:center;justify-content:center;height:1rem;position:relative}.stroke svg{position:absolute;width:100%;height:1rem;inset:0}.stroke .sym{position:relative}
+.sym{display:inline-block;width:.76rem;height:.76rem;vertical-align:middle;background:var(--line)}.s0{border-radius:100%}.s2{transform:rotate(45deg)}.s4{clip-path:polygon(0 0,100% 0,50% 100%)}.s5{clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%)}.s3{width:.93rem;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.route{padding:.65rem .6rem;display:flex;align-items:center;gap:.72rem}figure{margin:1rem 0}.atlas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem 1.22rem;margin-top:1.5rem}
+.family{display:flex;flex-direction:column;gap:.36rem}.family h3{margin-bottom:.16rem}button.pigment{text-align:left;padding:.7rem .85rem;background:var(--c);color:var(--tc);border:0;border-radius:1px}.pigment code{color:inherit}.pigment .number{font-size:.78rem;display:block;margin-top:.24rem}.pigment:hover{outline-offset:2px}
+.smallpair{flex-wrap:wrap;display:flex;gap:.08rem 1rem}.edge{padding:.76rem .86rem;display:grid;gap:1.02rem;margin:.6rem 0}
+.asset{display:flex;align-items:center;gap:1rem}.asset svg{width:32px;height:32px;flex:none}.asset svg:first-child{height:16px;width:16px}
+#close{border-bottom:1px solid var(--rule);margin:3.2rem 0 0}.art{display:block;margin:auto;width:30%;transform:translateY(calc(1.5625% + .5px))}
+footer{padding:1rem 0 2.5rem}.links{margin-top:1.15rem}.mix{border-left:3px solid var(--structure);padding-left:.84rem;margin-top:.89rem}
+#feedback{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);z-index:4;background:var(--text);color:var(--paper);padding:.49em 1em;font-size:.95rem;text-align:center}#feedback:empty{display:none}.hide{display:none}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:1fr;gap:1.35rem}.atlas{grid-template-columns:repeat(2,minmax(0,1fr))}.jump{gap:.46rem 1.1rem}.triple{gap:.68rem}.textblock{grid-template-columns:minmax(7rem,22%) 1fr}}
+@media(max-width:730px){header{position:static}.bar{align-items:flex-start}.intro,#body>section{padding:1.68rem 0}.textblock,.triple,.grid,.atlas{grid-template-columns:minmax(0,1fr);gap:.36rem}.grid,.atlas{gap:1.1rem}.textblock{margin-top:1.1rem}.lead{font-size:1.11rem}h2{font-size:1.57rem}.brand{font-size:1.15rem}
+td,th{font-size:.84rem;vertical-align:top;padding:.49rem .17rem}table{table-layout:fixed}.pick{flex-wrap:wrap;gap:.13rem .4rem}.pick .chip{width:.84rem;height:.84rem}.pick code{font-size:.74rem}.keys{gap:.64rem}.keys select{padding:.39rem}.asset{flex-wrap:wrap}.ctrl{gap:.4rem}.smallpair{gap:0 .74rem}.jump{line-height:1.6}.route{gap:.36rem}}
+@media(max-width:420px){.keys{grid-template-columns:minmax(0,1fr)}#menu{width:100%}.number{font-size:.77rem}}
+@media(pointer:coarse){button,select,.pick{min-height:44px}}
+@media(max-width:540px),(orientation:landscape) and (pointer:coarse) and (max-height:540px){.art{width:calc(100% / 3)}}
+</style></head><body>
+<header><div><span class="brand">铜华<small>PATINA</small></span>
+<select id="menu" aria-label="目录"></select>
+<div class="ctrl"><button id="light">浅底</button><button id="dark">深底</button><button id="mono">灰度</button><button id="language">English</button></div>
+</div></header>
+<main id="top">
+<div class="intro"><div id="opener"></div><div id="tool">
+<h3 id="lookup"></h3><div class="keys"><label><span id="whatt"></span><select id="what"></select></label><label><span id="wheret"></span><select id="where"></select></label></div>
+<div id="choice" aria-live="polite"></div></div></div>
+<div id="body"></div>
+<div id="close"><img class="art" id="fish" src="@@FISH@@" alt="铜鱼镇纸"></div>
+</main>
+<footer class="flex foot"><a href="../README.md">© GauSyu · 铜华 / Patina</a><a id="proof" href="palette.html">配色校样</a><span id="credit"></span><a href="#top" id="up">回到取色</a></footer>
+<div role="status" id="feedback"></div>
+<script>
+const data=@@DATA@@
+const {colours:C,families:F,modes:M,readings:Q,guide:G,labels,peers,refs}=data
+const $=key=>document.getElementById(key),put=(k,v)=>$(k).innerHTML=v,html=document.documentElement
+let en=false,mode=matchMedia('(prefers-color-scheme:dark)').matches?'night':'day',gray=false,count=peers.length,fam='petrol',what='inlineReference',where='page',timer
+const tx=(a,b)=>en?b:a,n=k=>C[k][en?'en':'zh'],family=f=>n(F[f].representative)+tx('系',' family')
+const f=(x,p=2)=>x.toFixed(p)
+const hex=k=>C[k]?.hex||k
+function value(k){
+ if(!gray||!Q[k])return hex(k)
+ const y=Q[k].Y,s=Math.round(255*(y<=.0031308?y*12.92:1.055*y**(1/2.4)-.055))
+ return 'rgb('+s+','+s+','+s+')'
+}
+const lum=k=>Q[k]?.Y??(k==='#FFFFFF'?1:0)
+const cr=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05)
+const ratio=(a,b)=>f(cr(a,b))+'∶1'
+const pair=(a,b)=>'background:'+value(b)+';color:'+value(a)
+function sw(k,show=true){
+ return '<button class="pick" data-hex="'+k+'" aria-label="'+tx('复制 ','Copy ')+(C[k]?n(k)+' ':'')+hex(k)+'"><i class="chip" style="--c:'+value(k)+'"></i>'+(C[k]?n(k):tx('原稿','Host'))+(show?'<code>'+hex(k)+'</code>':'')+'</button>'
+}
+const option=(key,label,selected)=>'<option value="'+key+'" '+(key===selected?'selected':'')+'>'+label+'</option>'
+const table=(fields,rows)=>'<table><thead><tr>'+fields.map(a=>'<th scope="col">'+a+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+function lookup(){
+ const t=M[mode],p=t.page,field=where!=='page'&&where!=='white',white=where==='white'
+ const bg=where==='page'?p.paper:white?'#FFFFFF':where==='tint'?p.tint:t.families[where].field
+ const text=white?'#000000':p.text,fg=(field?t.fields:white?M.day.page:p)[what]
+ const inline=['inlineReference','inlineTarget'].includes(what),rule=['rule','essentialLine'].includes(what)
+ let sample=what==='inlineReference'?'By <span style="color:'+value(fg)+'">Lemma&nbsp;4.2</span>, we can translate Φ into geometric terms.':
+ what==='inlineTarget'?'Now we can translate <span style="color:'+value(fg)+'">Φ</span> into geometric terms.':
+ what==='secondary'?'Henselian local rings · § 4':what==='structure'?'Correspondence of idempotents':what==='accent'?'Φ is bijective if and only if φ is bijective.':'For an idempotent a, D(1−a) is precisely the complement of D(a).'
+ if(rule)sample='<div style="margin:1.2rem 0;width:100%;height:2px;background:'+value(fg)+'"></div>'
+ let note=field&&inline?tx('用衬面配对字色，保留原有标识。','Use the field companion and retain existing cues.'):white?tx('白底黑字由原稿提供。','The host provides white paper and black text.'):what==='rule'?tx('仅用于装饰，不承载必要信息。','Decorative use only.'):what==='essentialLine'?tx('用于读图必需的轴线或分界。','For a necessary axis or boundary.'):tx('点击色名复制原色 HEX。','Select a colour name to copy its original HEX.')
+ put('choice','<div class="specimen type" lang="en" style="'+pair(inline?text:fg,bg)+'">'+sample+'</div><div class="flex"><div>'+sw(fg)+'</div><div class="number">'+tx('对底 ','Ground ')+ratio(fg,bg)+(inline?'　'+tx('对邻字 ','Text ')+ratio(fg,text):'')+'</div></div><div class="sub">'+note+'</div>')
+}
+function choices(){
+ put('what', ['inlineReference','inlineTarget','structure','accent','text','secondary','essentialLine','rule'].filter(k=>where!=='white'||['inlineReference','inlineTarget'].includes(k)).map(k=>option(k,tx(...labels[k]),what)).join(''))
+ what=$('what').value
+ put('where',option('page',tx('纸面 · ','Page · ')+n(M[mode].page.paper),where)+option('tint',tx('轻衬 · ','Tint · ')+n(M[mode].page.tint),where)+Object.keys(F).map(k=>option(k,tx('衬面 · ','Field · ')+n(M[mode].families[k].field),where)).join('')+option('white',tx('论文 · 纯白黑字','Manuscript · white'),where))
+ lookup()
+}
+function roles(){
+ return table([tx('用途','Role'),tx('浅底','Light'),tx('深底','Dark')],Object.entries(labels).map(([k,z])=>[tx(...z),sw(M.day.page[k]),sw(M.night.page[k])]))
+}
+function tabs(){
+ const a=M[mode].families[fam],p=M[mode].page,b=a.foreground
+ const cases=[[tx('素字','Plain'),b,p.paper],[tx('衬面','Tinted'),a.onField,a.field],[tx('实底','Solid'),a.onSolid,b]]
+ const boxes=cases.map(([name,i,j])=>'<div class="cell"><div class="sub">'+name+' · '+ratio(i,j)+'</div><span class="sample" style="'+pair(i,j)+'" lang="en">Lemma 4.2</span><div class="smallpair">'+sw(i,false)+sw(j,false)+'</div></div>').join('')
+ put('tabs',boxes)
+}
+function tabset(){
+ return '<div class="bar"><label>'+tx('题签的色族','Label family')+'<select id="family">'+Object.keys(F).map(f=>option(f,family(f),fam)).join('')+'</select></label><span class="sub">'+tx('每组依次为字色、底色','Text followed by fill')+'</span></div><div class="triple" id="tabs"></div>'+
+ table([tx('色族','Family'),tx('常规前景','Foreground'),tx('衬面','Field'),tx('配对字','Field text')],Object.entries(M[mode].families).map(([k,o])=>[family(k),sw(o.foreground,false),sw(o.field,false),sw(o.onField,false)]))
+}
+const omitted=new Set()
+function peerChoices(){
+ return peers.slice(0,count).map((k,i)=>
+  '<label><input type="checkbox" value="'+k+'"'+(omitted.has(k)?'':' checked')+'>'+'ABCDEF'[i]+'</label>'
+ ).join('')
+}
+function series(){
+ const options=peers.slice(1).map((_,i)=>option(i+2,i+2,count)).join('')
+ const visible=tx('本图显示','Show in this panel')
+ return '<div class="bar"><label>'+tx('全组类别数','Categories in the full group')+
+  '<select id="peer-count">'+options+'</select></label>'+
+  '<div class="flex"><span class="sub">'+visible+'</span><div class="ctrl" role="group" aria-label="'+visible+
+  '" id="peer-choices">'+peerChoices()+'</div></div></div>'+
+  '<div class="grid" id="peer-list" aria-live="polite">'+peerCards()+'</div>'
+}
+function peerCards(){
+ if(omitted.size===count)return '<p class="sub">'+tx('勾选要显示的对象。','Select the objects to show.')+'</p>'
+ return peers.slice(0,count).map((k,i)=>{
+  if(omitted.has(k))return ''
+  const a=M[mode],color=a.peerStrokes[k]
+  const stroke='<svg aria-hidden="true"><line x1="0" x2="100%" y1="50%" y2="50%" stroke="var(--line)" stroke-width="2"/></svg>'
+  return '<div class="cell"><div class="flex">'+sw(color)+'<span class="sub">'+family(k)+'</span></div><div class="route" style="--line:'+value(color)+';color:'+value(M[mode].page.text)+'"><span>'+'ABCDEF'[i]+'</span><span class="stroke">'+stroke+'<i class="sym s'+i+'"></i></span><span class="fieldlabel" style="'+pair(a.fields.text,a.page.tint)+'"><i class="sym s'+i+'"></i>　'+'ABCDEF'[i]+'</span></div></div>'
+ }).join('')
+}
+function edges(){
+ return '<div class="grid">'+data.crossings.map(x=>{
+  const z=M[x.mode].families,k=z[x.line].foreground,b=z[x.field].field,o=x.outline
+  return '<figure class="cell"><div class="flex"><span>'+tx('深底 · ','Dark · ')+n(k)+' / '+n(b)+'</span><code>'+ratio(k,b)+'</code></div><div class="edge" style="background:'+value(b)+'"><div style="background:'+value(k)+';height:5px"></div><div style="background:'+value(k)+';height:5px;box-shadow:0 0 0 2px '+value(o)+'"></div></div><figcaption>'+tx('加','Add ')+n(o)+tx('轮廓　对线 ',' outline · line ')+ratio(o,k)+tx('　对底 ',' / field ')+ratio(o,b)+'</figcaption></figure>'
+ }).join('')+'</div>'
+}
+function assets(){
+ const p=data.paperweight
+ const cells=[['face','鱼身','Face'],['base','底座','Base'],['cut','深刻纹','Recesses'],['line','纹线','Fine lines'],['wearShadow','磨痕暗部','Wear shadow'],['copper','赤鳞与下沿','Scale and lip'],['glint','反光','Glint']]
+ const icons=Object.entries(M).map(([k,v])=>{
+  let a=v.favicon
+  let drawing='@@ART@@'.replaceAll('F_BODY',value(a.body)).replaceAll('F_SCALE',value(a.scale))
+  return '<div class="cell"><div class="asset"><span style="display:inline-flex;align-items:center;gap:.9rem;padding:.62rem 1rem;background:'+value(v.page.paper)+'">'+drawing+drawing+'</span><span>'+ (k==='day'?tx('浅底图标','Light icon'):tx('深底图标','Dark icon'))+'</span></div><div class="smallpair">'+sw(a.body)+sw(a.scale)+'</div></div>'
+ }).join('')
+ return '<div class="grid">'+icons+'</div>'+table([tx('镇纸部位','Paperweight detail'),tx('日夜共用','Both modes')],cells.map(([k,z,e])=>[tx(z,e),sw(p[k])]))
+}
+function atlas(){
+ return '<p class="sub mix">'+tx('点色块复制原色 HEX。L 为明度，C 为色度，h 为色相角。','Select a swatch to copy the original HEX. L is lightness, C chroma and h hue angle.')+'</p><div class="atlas">'+Object.entries(F).map(([k,z])=>{
+  const rows=z.members.map(i=>{
+   const shade=['ink','paper-white'].sort((a,b)=>cr(i,b)-cr(i,a))[0],v=Q[i]
+   return '<button class="pigment" style="--c:'+value(i)+';--tc:'+value(shade)+'" data-hex="'+i+'"><span class="flex"><strong>'+n(i)+'</strong><code>'+hex(i)+'</code></span><span class="number">L '+f(v.L,3)+'　C '+f(v.C,3)+'　h '+f(v.h,1)+'°</span></button>'
+  }).join('')
+  return '<div class="family"><h3>'+family(k)+'</h3>'+rows+'</div>'
+ }).join('')+'</div>'
+}
+function render(){
+ const top=document.querySelector('header').getBoundingClientRect().bottom
+ const current=Array.from(document.querySelectorAll('#body section')).find(z=>z.getBoundingClientRect().top<=top+80&&z.getBoundingClientRect().bottom>top+80)
+ const offset=current?current.getBoundingClientRect().top:null
+ html.lang=tx('zh-Hans','en')
+ html.classList.toggle('dark',mode==='night')
+ for(const [k,v] of Object.entries(M[mode].page))html.style.setProperty('--'+k,value(v))
+ document.title=tx('铜华 · 用色规范','Patina · Colour guide')
+ put('light',tx('浅底','Light'));put('dark',tx('深底','Dark'));put('mono',tx('灰度','Grey'));put('language',tx('English','中文'))
+ for(const [k,v] of [['dark',mode==='night'],['light',mode==='day'],['mono',gray]])$(k).setAttribute('aria-pressed',v)
+ put('menu',option('',tx('目录','Contents'),'')+option('top',tx('按用途取色','Choose a colour'),'')+G.map(s=>option(s.id,tx(...s.title),'')).join(''))
+ $('menu').setAttribute('aria-label',tx('目录','Contents'))
+ put('lookup',tx('按用途取色','Choose a colour'))
+ put('whatt',tx('用途','Use'));put('wheret',tx('所在表面','Surface'))
+ put('opener','<div class="kicker">'+tx('屏幕阅读　/　六族三十九色','SCREEN READING　/　SIX FAMILIES')+'</div><h1>'+tx('用色规范','Colour guide')+'</h1><p class="lead">'+G[0].items[0][en?2:1]+'</p><div class="headmarks"><i></i><i></i></div><nav class="jump">'+[['page','角色','Roles'],['surfaces','题签','Labels'],['relations','配色','Pairing'],['edges','相接','Edges'],['uses','载体','Media'],['marks','标识','Identity'],['names','色谱','Palette']].map(([k,z,e])=>'<a href="#'+k+'">'+tx(z,e)+'</a>').join('')+'</nav>')
+ choices()
+ const content={roles,pairings:tabset,peers:series,edge:edges,marks:assets,names:atlas}
+ const indexes={取值:'Values',自带底色:'Other surfaces',新场景:'A new setting',看底色:'Surface',定用途:'Task',查相邻:'Neighbours',范围:'Scope',纸面:'Page',引用:'References',明暗:'Hierarchy',素字:'Plain',衬面:'Tinted',实底:'Solid',衬面上的短字:'Short text',可读性:'Legibility',同式与分色:'Treatment',主从:'Hierarchy',并列:'Peers',关联:'Association',强调:'Focus',相接:'Contact',并列取色:'Category order','线、点与面':'Lines, points and regions',扩展:'Groups and states',数量:'Quantities',缺值:'Missing data',线与面:'Crossings',屏读参考:'Screen checks',链接:'Links',论文:'Manuscripts',长文:'Reading',演示:'Talks',插图:'Figures',位置:'Placement',层次:'Lightness'}
+ put('body',G.map((s,i)=>{
+  let items=(i===0?s.items.slice(1):s.items).map(a=>{
+   if(typeof a==='string')return content[a]()
+   if(a[0]==='引')return '<p class="lead">'+a[en?2:1]+'</p>'
+   return '<dl class="textblock"><dt>'+tx(a[0],indexes[a[0]]||a[0])+'</dt><dd>'+a[en?2:1]+'</dd></dl>'
+  }).join('')
+  const ref=s.id==='edges'?'<div class="links">W3C　'+refs.map(([z,e,v])=>'<a href="'+v+'">'+tx(z,e)+'</a>').join('　')+'</div>':''
+  return '<section id="'+s.id+'"><h2>'+tx(...s.title)+'</h2>'+items+ref+'</section>'
+ }).join(''))
+ tabs()
+ $('peer-count').onchange=e=>{
+  count=Number(e.target.value);omitted.clear()
+  put('peer-choices',peerChoices());put('peer-list',peerCards())
+ }
+ $('peer-choices').onchange=({target})=>{
+  if(target.checked)omitted.delete(target.value)
+  else omitted.add(target.value)
+  put('peer-list',peerCards())
+ }
+ $('family').onchange=e=>{fam=e.target.value;tabs()}
+ $('fish').alt=tx('铜鱼镇纸','Copper fish paperweight')
+ $('fish').style.filter=gray?'grayscale(1)':''
+ put('credit',tx('样句节选与改编自 ','Examples adapted from ')+'Xu Gao, <a href="https://github.com/GauSyu/SmallNotes"><i>Henselian local rings</i></a>, §4 (2020).')
+ put('proof',tx('配色校样','Compare colours'))
+ put('up',tx('回到取色 ↑','Back to colours ↑'))
+ if(current&&innerWidth>730)scrollBy(0,$(current.id).getBoundingClientRect().top-offset)
+}
+$('menu').onchange=e=>{const id=e.target.value;if(!id)return;document.getElementById(id).scrollIntoView();history.replaceState(null,'','#'+id);$('menu').selectedIndex=0}
+for(const [id,z] of [['light','day'],['dark','night']])$(id).onclick=()=>{mode=z;render()}
+$('mono').onclick=()=>{gray=!gray;render()}
+$('language').onclick=()=>{en=!en;render()}
+$('what').onchange=e=>{what=e.target.value;lookup()}
+$('where').onchange=e=>{where=e.target.value;choices()}
+document.addEventListener('click',async e=>{
+ const sel=e.target.closest('[data-hex]')
+ if(!sel)return
+ const val=hex(sel.dataset.hex)
+ try{await navigator.clipboard.writeText(val);$('feedback').textContent=tx('已复制 ','Copied ')+val}
+ catch{const r=document.createRange();r.selectNodeContents(sel.querySelector('code')||$('feedback'));$('feedback').textContent=val+tx('　请手动复制','　Copy manually');if(!sel.querySelector('code')){r.setStart($('feedback').firstChild,0);r.setEnd($('feedback').firstChild,7)}const s=getSelection();s.removeAllRanges();s.addRange(r)}
+ clearTimeout(timer);timer=setTimeout(()=>$('feedback').textContent='',2300)
+})
+render()
+</script></body></html>

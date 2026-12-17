@@ -1,0 +1,26 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,11pt,noamssymb]{beamer}
+\usefonttheme{professionalfonts}
+\usepackage[projection]{patina}
+\usepackage{patina-talk}
+\usetikzlibrary{calc}
+\newsavebox{\MirrorDrawing}
+\begin{document}
+\sbox{\MirrorDrawing}{%
+  \begingroup\rmfamily\normalsize
+  \tikzset{every node/.style={font=\fontsize{14.4}{17}\selectfont},every path/.style={line width=1.15pt}}%
+  \input{diagram.tex}\unskip\endgroup}
+\PatinaOpening{镜中失去的方向}{What the mirror reverses}
+
+\PatinaFigure{镜中的每一步都一样长}
+  {\resizebox{105.6mm}{!}{\usebox{\MirrorDrawing}}}
+  {从 p 走到 q，点 r 在你的哪一侧？}
+
+\PatinaArgument{怎样在算式里保留方向？}
+  {沿竖直的镜面反射，两个位移的水平分量都变号。}
+  {\mbox{$\displaystyle A(p,q,r)=\tfrac12\det[\,q-p,\ r-p\,]$}}
+  {第一行变号，结果也变号。只记绝对值就会丢掉方向。}
+
+\PatinaQuestion{如果三个点落在同一直线上呢？}
+  {这时算出的值是多少？它还能分出左右吗？}
+\end{document}

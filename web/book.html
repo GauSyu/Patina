@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>镜中失去的方向 · 第 1 章</title>
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 64x64" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="identity.css">
+<link rel="stylesheet" href="body.css">
+<link rel="stylesheet" href="math.css">
+<link rel="stylesheet" href="colors.css">
+<script defer src="reader.js"></script>
+</head><body class="patina" data-prose="reading">
+<main>
+<header><a href="home.html">课程与讨论班</a>
+<div class="actions screen-only"><label>外观 <select data-setting="mode"><option value="auto">跟随系统</option><option value="light">日间</option><option value="dark">夜间</option></select></label>
+<label>正文 <select data-setting="prose"><option value="reading">宋体与衬线</option><option value="mixed">中黑西衬</option><option value="sans">无衬线</option></select></label></div>
+</header>
+<article id="start">
+<div class="reading-copy">
+<div class="meta">第 1 章　/　Symmetry and measurement</div>
+<h1>镜中失去的方向</h1>
+<nav class="chapter" aria-label="本章目录"><a href="#walk">1.1　观察</a><a href="#proof">1.2　证明</a><a href="#tasks">1.3　练习</a></nav>
+<p>纸翻过来，笔画等长，字怎么反了？</p>
+<h2 id="walk">1.1　沿边走一圈</h2>
+<p>从 <i>p</i> 走向 <i>q</i>，<i>r</i> 在左手边还是右手边？</p>
+<figure><div class="plate"><img width="505" src="mirror.svg" alt="两个镜像三角形都按 p、q、r 的次序走。左图逆时针，右图顺时针。"></div>
+<figcaption>图 1.1　步长相同，转向相反。</figcaption></figure>
+<p>固定平面上的正方向，令</p>
+<div class="display" tabindex="0" role="region" aria-label="Signed area">
+<math display="block"><mi>A</mi><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>,</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>det</mi><mo>[</mo><mi>q</mi><mo>−</mo><mi>p</mi><mo>,</mo><mi>r</mi><mo>−</mo><mi>p</mi><mo>]</mo><mo>.</mo></math>
+</div>
+<aside><strong class="accent">留意符号</strong>　左图 <math><mi>A</mi><mo>&gt;</mo><mn>0</mn></math>，右图 <math><mi>A</mi><mo>&lt;</mo><mn>0</mn></math>。</aside>
+<h2 id="proof">1.2　反射与换序</h2>
+<p>把直线 <math><mi>x</mi><mo>=</mo><mn>0</mn></math> 当作镜面。反射 <i>S</i> 只改变第一坐标的符号。</p>
+<p><strong class="primary">Proposition 1.1</strong>　对任意三点 <i>p</i>、<i>q</i>、<i>r</i>，都有</p>
+<div class="display" tabindex="0" role="region" aria-label="Reflection reverses the sign"><math display="block"><mi>A</mi><mo>(</mo><mi>S</mi><mi>p</mi><mo>,</mo><mi>S</mi><mi>q</mi><mo>,</mo><mi>S</mi><mi>r</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>A</mi><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>,</mo><mi>r</mi><mo>)</mo><mo>.</mo></math></div>
+<p>三点不共线时，反射前后的绕行方向相反。</p>
+<p><i>Proof.</i>　令 <math><mi>u</mi><mo>=</mo><mi>q</mi><mo>−</mo><mi>p</mi></math>，<math><mi>v</mi><mo>=</mo><mi>r</mi><mo>−</mo><mi>p</mi></math>。反射后，两列的第一项同时变号，等于把行列式的第一行乘以 −1。因此结果变号。三点不共线时，结果非零，其符号确定绕行方向。□</p>
+<p><a href="#walk">回看图 1.1</a>　若只交换 <i>q</i> 与 <i>r</i>，两列互换，符号同样改变。反射改变图的位置，换序改变我们的走法。</p>
+<h2 id="tasks">1.3　换个起点，方向会变吗？</h2>
+<p><strong class="primary">Exercise 1.1</strong>　改从 <i>q</i> 出发，经 <i>r</i>、<i>p</i> 回来。证明结果与从 <i>p</i> 出发时相同。</p>
+<details><summary>看推算</summary><p>取 <math><mi>u</mi><mo>=</mo><mi>q</mi><mo>−</mo><mi>p</mi></math>、<math><mi>v</mi><mo>=</mo><mi>r</mi><mo>−</mo><mi>p</mi></math>，新的两列是 <math><mi>v</mi><mo>−</mo><mi>u</mi></math> 和 <math><mo>−</mo><mi>u</mi></math>，所以符号不变。</p>
+<div class="display" tabindex="0" role="region" aria-label="Derivation"><math display="block"><mi>det</mi><mo>[</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo>,</mo><mo>−</mo><mi>u</mi><mo>]</mo><mo>=</mo><mo>−</mo><mi>det</mi><mo>[</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo>]</mo><mo>=</mo><mi>det</mi><mo>[</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>]</mo></math></div></details>
+<p><strong class="primary">Exercise 1.2</strong>　令 <i>p</i> = (0, 0)、<i>q</i> = (1, 0)、<i>r</i> = (<i>t</i>, <i>t</i>² − 1)。何时三点共线？其余时刻 <i>r</i> 在哪一侧？</p>
+<details><summary>核对结果</summary><p>此时 2<i>A</i> = <i>t</i>² − 1。当 <i>t</i> = ±1 时三点共线，其中 <i>t</i> = 1 时 <i>r</i> 与 <i>q</i> 重合。沿 <i>p</i> 走向 <i>q</i>，若 |<i>t</i>| &gt; 1，<i>r</i> 在左侧。若 |<i>t</i>| &lt; 1，则在右侧。</p></details>
+</div>
+<div class="paperweight" id="end" aria-hidden="true"></div>
+</article>
+<footer><a href="#start">回到开头</a><a href="handout.html">课堂讲义　沿哪边走？</a></footer>
+</main></body></html>

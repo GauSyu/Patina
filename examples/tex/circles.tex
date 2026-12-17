@@ -1,0 +1,92 @@
+% Adapted from Xu Gao, MATH 110, Winter 2023, Lectures 9 and 10.
+\chapter{两个圆之间}\label{ch:circles}\index{Ford circle}
+在数轴上，$\frac14$ 和 $\frac13$ 的正中间是 $\frac7{24}$。如果把分子相加、分母也相加，得到的却是 $\frac27$。这两个数都在中间。画出下面的圆，就能看出 $\frac27$ 的特别之处。
+
+\begin{definition}[Ford 圆]\label{def:ford}
+设 $a/b$ 是最简分数，$b>0$。在数轴上方画一个直径为 $1/b^2$ 的圆，使它在 $a/b$ 处与数轴相切。记这个圆为 $C(a/b)$。
+\end{definition}
+
+\begin{center}
+\captionsetup{type=figure}
+\begin{tikzpicture}[x=1.45cm,y=1.45cm]
+  \draw[patina-muted,->] (-1.42,0)--(4.04,0);
+  \begin{scope}[line width=.85pt,draw=patina-primary,fill=patina-family-petrol-field]
+    \filldraw (0,3/4) circle[radius=3/4];
+    \filldraw (2,4/3) circle[radius=4/3];
+    \filldraw[draw=patina-accent,fill=patina-family-copper-field] (6/7,12/49) circle[radius=12/49];
+  \end{scope}
+  \foreach \x/\t in {0/4,2/3}{
+    \fill[patina-primary] (\x,0) circle[radius=1.4pt] node[below=3pt] {$\dfrac{1}{\t}$};
+  }
+  \fill[patina-accent] (6/7,0) circle[radius=1.4pt] node[below=3pt] {$\dfrac27$};
+\end{tikzpicture}
+\caption{第三个圆恰好与两旁的圆都相切。}\label{fig:third}
+\end{center}
+
+\section{把相切写成等式}\index{Tangency}
+\begin{proposition}\label{prop:touch}
+设 $a/b<c/d$ 是两个分母为正的最简分数。两个 Ford 圆的内部互不相交，且它们相切当且仅当 $bc-ad=1$。
+\end{proposition}
+\begin{proof}
+记两圆的半径为 $r$ 和 $s$，圆心距为 $\ell$。两圆心的高度差为 $r-s$，所以
+\[
+  \ell^2-(r+s)^2
+  = \left(\frac cd-\frac ab\right)^2-4rs
+  = \frac{(bc-ad)^2-1}{b^2d^2}.
+\]
+由于 $bc-ad$ 是正整数，右端非负，且恰在 $bc-ad=1$ 时等于零。
+\end{proof}
+\begin{example}
+对图~\ref{fig:third} 的两端，有 $4\cdot1-1\cdot3=1$。把中间的数换成 $7/24$，左侧算得 $4\cdot7-1\cdot24=4$，右侧算得 $24\cdot1-7\cdot3=3$，两侧都留有空隙。
+\end{example}
+
+
+\section{空隙里能放下多大的圆？}
+设两端的圆相切。取最简分数 $x/y$ 满足 $a/b<x/y<c/d$，其中 $y>0$。记
+\[
+   u=bx-ay,\qquad v=cy-dx.
+\]
+由命题~\ref{prop:touch}，$u$ 和 $v$ 分别检验中间的圆与左、右两圆是否相切。
+\begin{lemma}\label{lem:bounds}
+在上述条件下，$x=cu+av$，$y=du+bv$。特别地，$y\geqslant b+d$。
+\end{lemma}
+\begin{proof}
+展开 $cu+av$ 与 $du+bv$，分别得到 $(bc-ad)x$ 和 $(bc-ad)y$。两端相切，故 $bc-ad=1$。又因为 $u,v$ 都是正整数，第二个等式给出分母的下界。
+\end{proof}
+
+\index{Mediant}\begin{theorem}[Mediant]\label{thm:mediant}
+空隙中唯一与两端都相切的 Ford 圆也是最大的。它对应的分数是
+\[
+   \frac ab\vee\frac cd=\frac{a+c}{b+d}.
+\]
+\end{theorem}
+\begin{proof}
+若两侧都相切，则 $u=v=1$。由引理~\ref{lem:bounds} 可知 $x=a+c$，$y=b+d$。反过来，把这两个数代回去，得到
+\[
+  b(a+c)-a(b+d)=1,\qquad c(b+d)-d(a+c)=1.
+\]
+第一式还说明 $a+c$ 与 $b+d$ 互素。两式合起来表明这个分数严格位于两端之间，且两侧都相切。分母在这里取得唯一的最小值，直径便取得唯一的最大值。
+\end{proof}
+
+\begin{remark}\quad
+为什么图~\ref{fig:third} 中的小圆偏左？将分数写成加权平均
+\[
+  \frac{a+c}{b+d}
+  =\frac{b}{b+d}\cdot\frac{a}{b}+\frac{d}{b+d}\cdot\frac{c}{d}.
+\]
+左端的 $1/4$ 占四份，右端的 $1/3$ 只占三份。
+\end{remark}
+
+\begin{corollary}
+若 $N\geqslant\max\{b,d\}$，把分母不超过 $N$ 的最简分数从小到大排列，则 $a/b$ 与 $c/d$ 相邻当且仅当 $N<b+d$。
+\end{corollary}
+\begin{proof}
+由引理~\ref{lem:bounds} 和定理~\ref{thm:mediant}，两端之间的最小分母恰为 $b+d$。
+\end{proof}
+
+\begin{exercise}
+从 $1/4$ 和 $1/3$ 出发，逐次放宽分母的上限。继 $2/7$ 之后，哪一边先出现新的分数？
+\end{exercise}
+\begin{solution}
+左侧要等到 $4+7=11$，右侧只要 $7+3=10$。最先出现的是右侧的 $3/10$。
+\end{solution}

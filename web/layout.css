@@ -1,0 +1,62 @@
+/* Surface-neutral layout. All controls are optional. */
+.patina {margin:0;font-size:clamp(1.125rem,1rem + .28vw,1.25rem);line-height:1.85;overflow-wrap:anywhere}
+.patina *, .patina *::before, .patina *::after {box-sizing:border-box}
+.patina main {width:min(36em,calc(100% - clamp(2rem,9vw,5rem)));margin:auto;padding-block:clamp(1rem,4vw,3.5rem) 4rem}
+.patina :is(header,footer,.actions) {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1rem}
+.patina header {border-bottom:1px solid;padding-bottom:.7rem;margin-bottom:2.4em}
+.patina footer {border-top:1px solid;margin-top:3em;padding-top:1em}
+.patina :is(header,footer,figcaption,.meta,button,select,th) {font-size:.91rem;line-height:1.6}
+.patina :is(select,button) {min-height:2.45rem;border:1px solid;padding:.25em .6em;background:transparent;color:inherit;cursor:pointer;border-radius:.23rem}
+.patina a[href]:not(:where(nav *,[role="navigation"] *,[role="button"])) {text-decoration-line:underline;text-underline-offset:.2em;text-decoration-thickness:.07em}
+.patina :focus-visible {outline:2px solid;outline-offset:3px}
+.patina h1 {font-size:clamp(1.8em,5vw,2.48em);line-height:1.24;font-weight:500;margin:.28em 0;text-wrap:balance}
+.patina h2 {font-weight:500;margin:1.9em 0 .55em;font-size:1.26em;line-height:1.45}
+.patina h3 {font-size:1.08em;line-height:1.55;margin:1.65em 0 .5em;text-wrap:balance}
+.patina p {margin:.9em 0;text-wrap:pretty}
+.patina .deck {font-size:1.14em;line-height:1.38;margin:.3em 0 1.65em}
+.patina figure {margin:1.6em 0;break-inside:avoid}
+.patina .plate {padding:1.05em;display:block;max-width:100%;margin-inline:auto}
+.patina img {max-width:100%;height:auto;display:block;margin:auto}
+.patina figcaption {margin-top:.66rem;text-align:center;text-wrap:balance}
+.patina aside {border-left:3px solid;padding:.7em 1em;margin:1.5em 0}
+.patina :is(.display,.katex-display) {max-width:100%;overflow-x:auto;padding:.65em 0;margin:.6em 0;break-inside:avoid}
+.patina .display math {margin-inline:auto;width:max-content}
+.patina .katex-display>.katex {white-space:nowrap}
+.patina details {margin-top:1.2rem;border-top:1px solid;padding-top:.6rem}
+.patina summary {cursor:pointer}
+.patina .entries {list-style:none;padding:0}
+.patina .entries li {margin:1em 0}
+.patina .entries .meta {display:block}
+@media (max-width:32rem) {
+  .patina[data-prose] {line-height:1.78}
+  .patina header {margin-bottom:1.5em}
+  .patina .plate {padding:.38em}
+  .patina .display {font-size:.96em}
+}
+
+
+.patina :is(select,button,label){max-width:100%;min-width:0}
+
+.patina .chapter {display:flex;gap:.55em 1.5em;flex-wrap:wrap;margin:1.3em 0}
+.patina [id] {scroll-margin-top:1.25em}
+.patina .math-scroll {display:inline-block;white-space:nowrap;max-inline-size:100%;overflow-x:auto;vertical-align:middle;padding-block:.22em}
+.patina .math-scroll math {width:max-content}
+.patina :is(.math-scroll,.display)[style*="--math-track"] {
+  background-image:var(--math-track),linear-gradient(currentColor,currentColor);
+  background-position:bottom left;background-size:100% 2px,100% 1px;background-repeat:no-repeat;
+  background-image:var(--math-track),linear-gradient(var(--patina-guide,transparent),var(--patina-guide,transparent));
+}
+
+/* Let the copy fill a short page, with or without a closing mark. */
+.patina main:has(.reading-copy) {
+  display:flex;flex-direction:column;
+  min-height:100vh;min-height:100svh;padding-bottom:clamp(1rem,3.3vh,2rem);
+}
+.patina article:has(> .reading-copy) {
+  display:flex;flex-direction:column;flex:1 0 auto;min-width:0;
+}
+.patina .reading-copy {flex:1 0 auto;min-width:0}
+.patina .reading-copy > section + section > h2 {margin-top:2.45em}
+@media (max-width:24rem) {
+  .patina .reading-copy p:has(> strong.primary:first-child) {line-break:anywhere}
+}

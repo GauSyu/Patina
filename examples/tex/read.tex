@@ -1,0 +1,24 @@
+% !TeX program = xelatex
+\documentclass[12pt,lang=cn,device=pad,chinesefont=nofont,math=cm]{elegantnote}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\usepackage[reading,navigation,paperweight]{patina}
+
+\hypersetup{pdftitle={镜中失去的方向}}
+\title{镜中失去的方向}
+\author{}\date{}
+\begin{document}
+\maketitle
+沿 $p,q,r$ 依次走一圈，记下每一步的长度。在镜中按同样的字母顺序再走一次。两份记录逐项相同，你却在每个拐角都转向了另一边。\par
+\begin{center}
+\scalebox{.92}{\input{diagram.tex}}\par
+\medskip{\sffamily\small\color{patina-muted}图 1 \quad 从 $p$ 走向 $q$，看 $r$ 落在行进方向的哪一侧。}
+\end{center}
+{\sffamily\color{patina-accent}留意符号}\quad
+取平面上三个点，按给定次序计算
+\[
+ A(p,q,r)=\tfrac12\det[\,q-p,\ r-p\,].
+\]
+左图 $A>0$，右图 $A<0$。只记 $|A|$，这点差别就消失了。\par
+\end{document}

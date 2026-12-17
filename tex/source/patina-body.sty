@@ -1,0 +1,34 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{patina-body}[2026/12/13 Patina Latin text]
+\RequirePackage{iftex}
+\newif\ifpatinacharter
+\DeclareOption{charter}{\patinachartertrue}
+\newif\ifpatinaprojection
+\DeclareOption{projection}{\patinaprojectiontrue}
+\ProcessOptions\relax
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+\else
+  \PassOptionsToPackage{no-math}{fontspec}
+  \RequirePackage{fontspec}
+  \ifpatinaprojection
+    \IfFontExistsTF{Helvetica Neue}{\setsansfont{Helvetica Neue}}{}
+  \fi
+  \ExplSyntaxOn
+  % Preserve an existing default list on versions exposing this fontspec variable.
+  \tl_new:N \l_patina_saved_defaults_tl
+  \cs_if_exist:NT \g__fontspec_default_fontopts_clist
+    { \tl_set_eq:NN \l_patina_saved_defaults_tl \g__fontspec_default_fontopts_clist }
+  \ExplSyntaxOff
+\fi
+\ifpatinacharter
+  \RequirePackage{XCharter}
+\else
+  \RequirePackage[no-math]{newtxtext}
+\fi
+\ifPDFTeX\else
+  \ExplSyntaxOn
+  \exp_args:NV \defaultfontfeatures \l_patina_saved_defaults_tl
+  \ExplSyntaxOff
+\fi
+\endinput

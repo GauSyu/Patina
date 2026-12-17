@@ -1,0 +1,44 @@
+% !TeX program = xelatex
+\documentclass[12pt,lang=cn,device=screen,chinesefont=nofont,math=cm]{elegantnote}
+\usepackage[reading,identity=false]{patina}
+\usepackage{tikz}
+
+\pagestyle{empty}
+\input{shapes.inc.tex}
+\hypersetup{pdftitle={一个正方形，四种变换},pdfstartview=Fit}
+\newcommand{\Label}[1]{{\sffamily\small\color{patina-muted}#1}}
+\newcommand{\Kind}[1]{{\PatinaCJKHead\color{patina-primary}#1}}
+\newcommand{\Five}[5]{%
+  \par\noindent\hbox to \linewidth{%
+    \makebox[.1999\linewidth][l]{#1}\hfil%
+    \makebox[.1999\linewidth]{#2}\hfil%
+    \makebox[.1999\linewidth]{#3}\hfil%
+    \makebox[.1999\linewidth]{#4}\hfil%
+    \makebox[.1999\linewidth]{#5}}\par}
+\newcommand{\Between}{\par\vskip 5.7pt{\color{patina-guide}\hrule height .32pt}\vskip 5.7pt}
+\newcommand{\Mat}[4]{$\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}$}
+\begin{document}
+\pdfbookmark[0]{一个正方形，四种变换}{sheet}
+\noindent{\small\sffamily\color{patina-muted}线性代数\hfill 行列式\par}\smallskip
+\noindent{\LARGE\PatinaHeading{一个正方形，四种变换}\par}
+\smallskip
+\noindent 虚线表示原来的单位正方形。沿边界逆时针走，看看\PatinaEmphasis{右侧的箭头}经过变换后落在哪里。\par
+\vskip 13pt
+\Five{\makebox[.1999\linewidth]{\Label{原图}}}{\Kind{剪切}}{\Kind{横向拉伸}}{\Kind{左右翻转}}{\Kind{投影到 $x$ 轴}}
+\vskip 8pt
+\Five{\makebox[.1999\linewidth]{\SquareImage[45pt]{0}}}{\SquareImage[45pt]{1}}{\SquareImage[45pt]{2}}{\SquareImage[45pt]{3}}{\SquareImage[45pt]{4}}
+\Between
+\Five{\Label{点 $(x,y)$ 的像}}{$(x+y,y)$}{$(2x,y)$}{$(-x,y)$}{$(x,0)$}
+\Between
+\Five{\Label{矩阵 $A$}}{\Mat1101}{\Mat2001}{\Mat{-1}001}{\Mat1000}
+\Between
+\Five{\Label{行列式 $\det A$}}{$1$}{$2$}{$-1$}{$0$}
+\Between
+\Five{\Label{像的面积}}{$1$}{$2$}{$1$}{$0$}
+\Between
+\Five{\Label{绕行方向}}{逆时针}{逆时针}{\PatinaEmphasis{顺时针}}{退化为线段}
+\vskip 7pt
+{\color{patina-primary}\hrule height .6pt}
+\vskip 13pt
+\noindent \Kind{规律}\quad 面积变为原来的 $|\det A|$ 倍。$\det A$ 为正时定向不变，为负时定向反转。\par
+\end{document}

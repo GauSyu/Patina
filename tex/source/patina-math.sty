@@ -1,0 +1,33 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{patina-math}[2026/12/13 Patina traditional TeX math]
+\newif\ifpatina@charterops
+\DeclareOption{charter}{\patina@charteropstrue\PassOptionsToPackage{charter}{newtxmath}}
+\ProcessOptions\relax
+\@ifpackageloaded{unicode-math}
+  {\PackageError{patina-math}{Choose one math setup}{Keep unicode-math and omit patina-math, or use patina-math alone.}\endinput}{}
+\RequirePackage{amsmath}
+% The Charter math preset needs an OT1 operator face even if the document
+% keeps a TU-only text family. Restore its text selection immediately.
+\@ifpackageloaded{XCharter}{\patina@charteropstrue}{}
+\ifpatina@charterops
+  \let\patinaSavedRoman\rmdefault
+  \def\rmdefault{XCharter-TLF}%
+  \RequirePackage[varg]{newtxmath}%
+  \let\rmdefault\patinaSavedRoman
+\else
+  \RequirePackage[varg]{newtxmath}
+\fi
+% Resolve the sans family in its native encoding when fontspec is present.
+% NewTX's OT1 default cannot address a TU-only sans such as Helvetica Neue.
+\@ifpackageloaded{fontspec}{%
+  \ifpatina@charterops
+    % The reading preset keeps the same math alphabet across document classes.
+    \DeclareMathAlphabet{\mathsf}{TU}{lmss}{m}{n}%
+    \SetMathAlphabet{\mathsf}{bold}{TU}{lmss}{b}{n}%
+  \else
+    \DeclareMathAlphabet{\mathsf}{TU}{\sfdefault}{m}{n}%
+    \SetMathAlphabet{\mathsf}{bold}{TU}{\sfdefault}{b}{n}%
+  \fi
+}{}
+\RequirePackage[scr=boondox,cal=euler,bb=ncmbbr]{mathalpha}
+\endinput

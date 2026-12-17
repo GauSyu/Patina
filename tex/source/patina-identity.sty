@@ -1,0 +1,7 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{patina-identity}[2026/12/13 Patina paperweight]
+\RequirePackage{graphicx}
+% The host places the artwork. Remove the bottom inset down to its flat base.
+\newcommand{\PatinaPaperweight}[1][.30\linewidth]{%
+  \includegraphics[width=#1,trim=0 1.5bp 0 0]{paperweight.pdf}}
+\endinput

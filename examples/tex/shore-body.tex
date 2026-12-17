@@ -1,0 +1,63 @@
+池塘的岸由几段直线砌成。你沿岸走了一圈，依次记下每个转角的坐标。仅凭这张记录，能算出水面有多大吗？
+
+\section{沿路记下的数，为什么能相加？}\label{sec:edge}
+在平面上选一个原点 $O$。从 $P$ 走到 $Q$，把两端与原点相连。原点在左边，三角形的面积记正，在右边记负，三点共线记零。
+\[
+  T(P,Q)=\tfrac12(x_P y_Q-y_P x_Q).
+\]
+\subsection{掉头试一试}
+取 $P=(3,0)$，$Q=(0,2)$。从 $P$ 走到 $Q$ 记下 $3$，沿原路回来记下 $-3$。两笔账正好抵消。
+
+\PatinaEmphasis{关键}\quad 一条路往返各走一次，对总数的贡献为零。这个简单的事实，能让我们把相邻的地块拼起来。
+
+\subsection{原点该选在哪里？}\label{sub:origin}\index{Origin}
+先看一块三角形的水面。从一个顶点出发，沿岸逆时针走一圈。若把原点放在起点，三笔记录中有两笔是零，剩下的一笔恰好是三角形的面积。
+
+原点右移 $a$，每个横坐标都减去 $a$。比较同一段路的两笔记录，得到
+\[
+  T'(P,Q)-T(P,Q)=\tfrac a2(y_P-y_Q).
+\]
+沿岸走一圈，每个转角都当过一次起点、一次终点。把所有差值相加，同一个纵坐标一正一负，恰好消去。上下移动原点时，横坐标也会这样成对消去。
+
+\subsection{从三角形回到池塘}
+沿互不交叉的对角线把简单多边形分成三角形，逐个逆时针绕行。每条内边都会走两遍，方向相反。把各块的记录加起来，留下的正好是沿外岸走一圈的记录。
+
+所以，原点甚至可以选在水面以外。只要沿岸逆时针走完一圈，所有记录的和就是水面面积。
+
+\section{算一块有缺口的水面}\label{sec:pond}\index{Polygon}
+下面是六个转角的记录，坐标以米为单位。沿 $A,B,C,D,E,F$ 的次序走，最后回到 $A$。水一直在左手边。
+\par\smallskip{\centering
+\noindent\phantomsection\label{fig:shore}%
+\begin{tikzpicture}[x=.97cm,y=.97cm,font=\small]
+  \fill[patina-family-petrol-field] (0,0)--(5,0)--(5,2)--(2,2)--(2,4)--(0,4)--cycle;
+  \draw[patina-muted,dashed] (2,4)--(5,4)--(5,2);
+  \draw[patina-primary,very thick] (0,0)--(5,0)--(5,2)--(2,2)--(2,4)--(0,4)--cycle;
+  \draw[patina-primary,very thick,-stealth] (2,0)--(3,0);
+  \draw[patina-primary,very thick,-stealth] (4,2)--(3.3,2);
+  \foreach \x/\y/\p/\side in {0/0/A/below,5/0/B/below,5/2/C/right,2/4/E/above,0/4/F/above}{
+    \fill[patina-primary] (\x,\y) circle (1.7pt) node[\side,patina-ink] {$\p\,(\x,\y)$};}
+  \fill[patina-accent] (2,2) circle (2pt) node[below left] {$D\,(2,2)$};
+\end{tikzpicture}
+\par}\smallskip
+\subsection{沿岸相加}
+以 $A$ 为原点。从 $AB$ 到 $FA$，六笔依次为 $0,5,3,2,4,0$。其中从 $C$ 到 $D$ 记下 $(5\cdot2-2\cdot2)/2=3$。合计 $14$~平方米。
+
+\subsection{从缺口核对}
+用整块长方形的面积减去右上角的缺口，恰好得到 $5\cdot4-3\cdot2=14$。
+
+\section{少记一个转角，会差多少？}\label{sec:missing}
+傍晚整理记录时，你发现同伴算出了 $17$~平方米。对照两张记录，他从 $C$ 直接连到 $E$，漏掉了岸边凹进去的那个点 $D$。
+
+\subsection{只重算改动的几笔}
+其余各边都没有变。原来的两笔合起来是
+\[
+ T(C,D)+T(D,E)=3+2=5.
+\]
+现在从 $C$ 直达 $E$，只剩一笔
+\[
+ T(C,E)=\tfrac12(5\cdot4-2\cdot2)=8.
+\]
+多出的 $3$~平方米，正是三角形 $CDE$ 的面积。直走这条近路时，把岸上的一小块地也算进了水面。
+
+\subsection{如果把整条路线倒过来呢？}
+每一笔都变号，总数从 $14$ 变成 $-14$。水面大小没变。负号还告诉我们，行人一路走来，水都在右手边。

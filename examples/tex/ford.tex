@@ -1,0 +1,45 @@
+% !TeX program = xelatex
+% Xu Gao, MATH 110, Winter 2023. Lectures 9 and 10, edited excerpt.
+% Keep the original symbols for kissing fractions and the mediant.
+\documentclass[aspectratio=169,11pt,noamssymb]{beamer}
+\usefonttheme{professionalfonts}
+\usepackage[projection]{patina}
+\usepackage{patina-talk}
+\hypersetup{pdftitle={Ford circles and the mediant},pdfauthor={Xu Gao}}
+\newcommand{\kiss}{\mathrel{\textcolor{patina-accent}{\heartsuit}}}
+\newsavebox{\thirdcircle}
+\begin{document}
+% The original drawing has scale factor 24 for fractions 1/4, 2/7, 1/3.
+% Use local coordinates from Lecture 10 so both tangencies remain exact.
+\sbox{\thirdcircle}{%
+\begin{tikzpicture}[x=1.27cm,y=1.27cm,>=stealth,font=\large]
+  \draw[patina-muted,->] (-.62,0)--(4.95,0);
+  \draw[patina-primary,line width=1.1pt,fill=patina-family-petrol-field] (1,3/4) circle[radius=.9525cm];
+  \draw[patina-primary,line width=1.1pt,fill=patina-family-petrol-field] (3,4/3) circle[radius=1.693333cm];
+  \draw[patina-accent,line width=1.1pt,fill=patina-family-copper-field] (13/7,12/49) circle[radius=.31102cm];
+  \foreach \x in {1,3}{\fill[patina-primary] (\x,0) circle[radius=1.65pt];}
+  \fill[patina-accent] (13/7,0) circle[radius=1.65pt];
+  \node[patina-primary] at (1,-.49) {$\frac ab$};
+  \node[patina-primary] at (3,-.49) {$\frac cd$};
+  \node[patina-accent] at (13/7,-.49) {\bfseries ?};
+\end{tikzpicture}}
+\PatinaOpening{Ford circles and the mediant}{Xu Gao\qquad MATH 110\qquad Winter 2023}
+\PatinaArgument{When do two Ford circles touch?}
+  {A reduced fraction $a/b$ with $b>0$ gives a circle of diameter $1/b^2$ tangent to the number line at $a/b$.}
+  {\mbox{$\displaystyle \frac ab\kiss\frac cd\quad\Longleftrightarrow\quad |ad-bc|=1$}}
+  {Two Ford circles are tangent exactly when their fractions kiss.}
+\PatinaFigure{A third circle}
+  {\usebox{\thirdcircle}}
+  {Which fraction between $a/b$ and $c/d$ gives a circle tangent to both?}
+\PatinaArgument{Two tangencies give two equations}
+  {Let $a/b<c/d$ be kissing fractions, so $bc-ad=1$. Write $x/y$ for the fraction between them, with $y>0$.}
+  {\mbox{$\displaystyle bx-ay=1,\qquad cy-dx=1$}}
+  {Multiply the first equation by $c$ and the second by $a$, then add.}
+\PatinaArgument{The mediant}
+  {Elimination gives $(bc-ad)x=a+c$ and $(bc-ad)y=b+d$.}
+  {\mbox{$\displaystyle \frac ab\mathbin{\textcolor{patina-accent}{\vee}}\frac cd
+        =\frac{a+c}{b+d}$}}
+  {The mediant kisses both fractions. Its denominator is positive and $bx-ay=1$ guarantees it is reduced.}
+\PatinaQuestion{Can we get every reduced fraction?}
+  {Start with the integers. Whenever two fractions kiss, insert their mediant between them.}
+\end{document}

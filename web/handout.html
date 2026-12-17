@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沿哪边走？ · 课堂讲义</title>
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 64x64" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="identity.css">
+<link rel="stylesheet" href="body.css">
+<link rel="stylesheet" href="math.css">
+<link rel="stylesheet" href="colors.css">
+<script defer src="reader.js"></script>
+</head><body class="patina" data-prose="reading">
+<main>
+<header><a href="home.html">课程与讨论班</a>
+<div class="actions screen-only"><label>外观 <select data-setting="mode"><option value="auto">跟随系统</option><option value="light">日间</option><option value="dark">夜间</option></select></label>
+<label>正文 <select data-setting="prose"><option value="reading">宋体与衬线</option><option value="mixed">中黑西衬</option><option value="sans">无衬线</option></select></label></div>
+</header>
+<article id="start">
+<div class="reading-copy">
+<div class="meta">课堂讲义　01　/　观察与讨论</div>
+<h1>沿哪边走？</h1>
+<p>从 <i>p</i> 走到 <i>q</i>，再经过 <i>r</i> 回到 <i>p</i>。在两张图里各走一遍，先判断方向，再核对算式。</p>
+<figure><div class="plate"><img width="505" src="mirror.svg" alt="两个镜像三角形都按 p、q、r 的次序走。左图逆时针，右图顺时针。"></div>
+<figcaption>虚线是镜面。箭头标出每一步的走向。</figcaption></figure>
+<h2>01　先看图</h2>
+<p>每次从 <i>p</i> 走向 <i>q</i> 时，<i>r</i> 各在身体的哪一侧？只记录三段路程，能判断自己走的是哪张图吗？</p>
+<h2>02　再算一次</h2>
+<p>取 <i>p</i> = (−4, 0)、<i>q</i> = (−1, 0)、<i>r</i> = (−3, 2)。将各点的第一坐标变号。比较变号前后的</p>
+<div class="display" tabindex="0" role="region" aria-label="Signed area">
+<math display="block"><mi>A</mi><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>,</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>det</mi><mo>[</mo><mi>q</mi><mo>−</mo><mi>p</mi><mo>,</mo><mi>r</mi><mo>−</mo><mi>p</mi><mo>]</mo><mo>.</mo></math>
+</div>
+<details><summary>展开推算</summary>
+<p>左图的 <i>r</i> 在左手边，右图的 <i>r</i> 在右手边。只看路程，两次记录逐项相同。</p>
+<p>原来的两列是 (3, 0) 和 (1, 2)。反射后，两列的第一项都变号。</p>
+<div class="display" tabindex="0" role="region" aria-label="Before and after reflection"><math display="block"><mtable columnalign="right left"><mtr><mtd><mi>A</mi></mtd><mtd><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>(</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>−</mo><mn>0</mn><mo>·</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>3</mn></mtd></mtr><mtr><mtd><msup><mi>A</mi><mo>′</mo></msup></mtd><mtd><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>(</mo><mo>−</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>+</mo><mn>0</mn><mo>·</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>3</mn></mtd></mtr></mtable></math></div>
+<aside><strong class="accent">结论</strong>　数值的大小记录面积，正负号记录绕行方向。</aside></details>
+<h2>03　再问一步</h2>
+<p>保持三点不动，改从 <i>q</i> 走向 <i>r</i>，再经 <i>p</i> 回来。符号会变吗？如果改成从 <i>q</i> 走向 <i>p</i> 呢？</p>
+</div>
+<div class="paperweight" id="end" aria-hidden="true"></div>
+</article>
+<footer><a href="#start">回到开头</a><a href="book.html#proof">回到教材　反射与换序</a></footer>
+</main></body></html>

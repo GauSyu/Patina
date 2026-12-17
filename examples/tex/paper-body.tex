@@ -1,0 +1,45 @@
+\newtheorem{proposition}{Proposition}[section]
+\title{A commutator on the polynomial ring}
+\author{Author Name}
+\date{}
+\begin{document}
+\begin{abstract}
+We compare two orders of multiplication and differentiation on polynomials.
+The trace gives an obstruction to the same relation in finite dimension.
+\end{abstract}
+\maketitle
+\section{The commutator}
+Let $\mathcal P=\mathbb C[x]$. Define $X,D\in\operatorname{End}_{\mathbb C}(\mathcal P)$ by
+\[
+  (Xf)(x)=xf(x),\qquad (Df)(x)=f'(x).
+\]
+Write $[A,B]=AB-BA$ for the commutator.
+\begin{proposition}\label{prop:one}
+The operators satisfy
+\[
+ [D,X]=\operatorname{id}_{\mathcal P}.
+\]
+If a pair of endomorphisms of a finite-dimensional complex vector space $V$ satisfies the same relation, then $V=0$.
+\end{proposition}
+\begin{proof}
+For each $f\in\mathcal P$, the product rule gives
+\[
+  ((DX-XD)f)(x)=(xf(x))'-xf'(x)=f(x).
+\]
+On a finite-dimensional space $V$, cyclicity gives $\operatorname{tr}[A,B]=0$.
+In contrast, $\operatorname{tr}(\operatorname{id}_V)=\dim V$.
+\end{proof}
+\section{Truncation}
+Let $\mathcal P_n$ be the subspace of polynomials of degree at most $n$,
+and let $X_n$ denote multiplication by $x$ followed by truncation to
+$\mathcal P_n$. The restriction $D_n=D|_{\mathcal P_n}$ is well defined.
+Applying both maps to the monomial basis gives
+\[
+ [D_n,X_n]x^k =
+ \begin{cases}
+   x^k & 0\le k<n,\\
+   -n x^n & k=n.
+ \end{cases}
+\]
+The last term accounts for the trace obstruction in \hyperref[prop:one]{Proposition~\ref*{prop:one}}.
+\end{document}

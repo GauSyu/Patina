@@ -1,0 +1,46 @@
+@import url("tokens.css");
+@media screen {
+  :root[data-mode="light"] {color-scheme:light}
+  :root[data-mode="dark"] {color-scheme:dark}
+  @media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) {color-scheme:dark} }
+}
+/* Keep the page roles available to a plot nested in a field. */
+.patina {
+  --patina-page-primary:var(--patina-primary);
+  --patina-page-accent:var(--patina-accent);
+  --patina-page-reference:var(--patina-reference);
+  --patina-page-target:var(--patina-target);
+  --patina-page-line:var(--patina-line)
+}
+.patina :is(aside,.wash,.field) {
+  --patina-primary:var(--patina-field-primary);
+  --patina-accent:var(--patina-field-accent);
+  --patina-reference:var(--patina-field-reference);
+  --patina-target:var(--patina-field-target);
+  --patina-line:var(--patina-field-line)
+}
+.patina .plate {
+  --patina-primary:var(--patina-page-primary);
+  --patina-accent:var(--patina-page-accent);
+  --patina-reference:var(--patina-page-reference);
+  --patina-target:var(--patina-page-target);
+  --patina-line:var(--patina-page-line)
+}
+/* Page colours */
+.patina {color:var(--patina-ink);background-color:var(--patina-paper)}
+.patina :is(h1,h2,h3,summary,.primary) {color:var(--patina-primary)}
+.patina .accent {color:var(--patina-accent)}
+.patina .target {color:var(--patina-target)}
+.patina :is(figcaption,.meta,footer) {color:var(--patina-muted)}
+.patina :is(header,footer,hr,td,th,nav,details) {border-color:var(--patina-guide)}
+.patina :is(button,select) {border-color:var(--patina-line)}
+.patina :focus-visible {outline-color:var(--patina-accent)}
+.patina :is(aside,.wash) {background-color:var(--patina-wash);border-color:var(--patina-primary)}
+.patina .plate {color:var(--patina-ink);background-color:var(--patina-paper)}
+.patina button[aria-pressed="true"] {
+  background-color:var(--patina-family-petrol);
+  color:var(--patina-family-petrol-on-solid)
+}
+/* Link rules */
+.patina a[href] {color:var(--patina-reference)}
+.patina a[href]:is(:hover,:focus-visible) {color:var(--patina-target)}

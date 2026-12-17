@@ -1,0 +1,47 @@
+% !TeX program = xelatex
+\documentclass[12pt,oneside,openany,lang=cn,device=pad,chinesefont=nofont,math=cm,usesamecnt]{elegantbook}
+\usepackage[reading,navigation,paperweight]{patina}
+\usepackage{makeidx}
+\makeindex
+\addbibresource{local.bib}
+\title{图形与度量}
+\subtitle{Shape and Measure}
+\cover{cover.pdf}
+\author{}
+\date{}
+\hypersetup{pdftitle={图形与度量}}
+
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\begin{document}
+\maketitle
+\frontmatter
+\chapter*{前言}
+\addcontentsline{toc}{chapter}{前言}
+把画着三个圆的纸移到镜子前。原来相切的圆，在镜中仍然相切。再在三个圆心上依次标出字母，沿字母的次序走一圈，左右却颠倒了。
+
+同一次翻转，留下了什么，又改动了什么？
+
+\medskip
+\noindent\hyperref[ch:circles]{两个圆之间}\quad 先从两个分数出发，在它们之间找一个位置，让第三个圆恰好碰到两边的圆。算式只用到圆心距和半径，镜子不会改变答案。
+
+\medskip
+\noindent\hyperref[ch:mirror]{镜中失去的方向}\quad 依次连接三个点。给面积添一个正负号，便能记录走到拐角时向哪边转。把纸翻过来和把路倒过来走，都能使这个符号改变。
+
+\medskip
+\noindent\hyperref[ch:shore]{沿着岸边量面积}\quad 把同一个记法带到一段有缺口的岸边。漏记一个转角时，不必重测整条岸线，只要算清绕路和抄近路相差的那一小块面积。
+
+\medskip
+\noindent{\small\color{patina-muted}第一章取材于课程讲义~\cite{lecture}。}
+\tableofcontents
+\mainmatter
+\part{位置与方向}
+\include{circles}
+\include{mirror}
+\appendix
+\include{shore}
+\backmatter
+\printbibliography[heading=bibintoc,title={课程资料}]
+\printindex
+\end{document}

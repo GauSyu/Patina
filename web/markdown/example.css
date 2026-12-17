@@ -1,0 +1,20 @@
+/* Only the demonstration page uses this shell. */
+* {box-sizing:border-box}
+body {margin:0;padding:0 clamp(1rem,4vw,3rem) 2rem}
+main {max-width:44rem;margin:auto}
+main:has([data-view="sheet"]) {max-width:64rem}
+nav,footer {display:flex;gap:1em;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.91rem;padding-block:1.1em;color:var(--patina-muted)}
+nav {border-bottom:1px solid var(--patina-guide)}
+nav div {display:flex;flex-wrap:wrap;gap:1.2em}
+nav a {text-decoration:none}
+nav a[aria-current] {color:var(--patina-primary);text-decoration:underline;text-decoration-color:var(--patina-accent);text-decoration-thickness:2px;text-underline-offset:.46em;font-weight:700}
+nav a:hover {text-decoration:underline}
+h1 {font-size:clamp(1.65rem,4.5vw,2.25rem);line-height:1.35;margin:1.3em 0 .55em;text-wrap:balance}
+footer {border-top:1px solid var(--patina-line);margin-top:2.5rem}
+select {font:inherit;color:inherit;background:var(--patina-paper);border:1px solid var(--patina-line);border-radius:.2em;padding:.25em}
+@media(max-width:42em) {
+  h1 {margin-top:1em}
+  .patina-md {font-size:1.02rem}
+  nav,footer {font-size:.83rem}
+  nav div {gap:.9em}
+}

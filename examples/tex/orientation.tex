@@ -1,0 +1,77 @@
+% !TeX program = xelatex
+\documentclass[12pt,lang=cn,device=pad,chinesefont=nofont,math=cm]{elegantnote}
+\usepackage[reading,navigation,paperweight]{patina}
+\usepackage{pdflscape}
+\usepackage{tikz}
+\input{shapes.inc.tex}
+\hypersetup{pdftitle={面积相同，方向也相同吗？},pdfstartview=Fit}
+\begin{document}
+\hypertarget{start}{}\pdfbookmark[0]{面积相同，方向也相同吗？}{main}
+\noindent{\small\sffamily\color{patina-muted}线性代数\hfill 行列式\par}\smallskip
+\noindent{\LARGE\PatinaHeading{面积相同，方向也相同吗？}\par}
+\medskip
+在一张透明纸上画一个正方形，给右边那条边画上一个向上的箭头。沿箭头走，正方形的内部在你的左手边。
+
+\medskip
+\noindent\begin{minipage}{.47\linewidth}\centering
+\SquareImage[53pt]{0}\par\smallskip
+{\small\sffamily 原图}
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}\centering
+\SquareImage[53pt]{3}\par\smallskip
+{\small\sffamily 左右翻转}
+\end{minipage}\par\medskip
+
+把纸沿左边那条边翻过去。箭头仍然朝上，正方形的内部却到了你的右手边。两幅图面积相等，沿箭头绕一圈的方向恰好相反。
+
+\subsection*{怎样把方向记下来？}
+从原点出发，向右和向上的两条单位向量经变换后分别为 $u$ 和 $v$。按这个次序排成两列，得到
+\[
+  A=[\,u\;\;v\,],\qquad \det A=u_1v_2-u_2v_1.
+\]
+翻转前这个数是 $1$，翻转后是 $-1$。符号记下了刚才用左右手辨认的差别。
+\par\medskip
+\noindent\PatinaEmphasis{看下一页}\quad\hyperlink{map}{哪两种变换保持定向，却给出不同的面积？}
+% Use the original side margins on both edges of the rotated page.
+\newlength{\WideMeasure}
+\setlength{\WideMeasure}{\dimexpr\paperheight-\paperwidth+\textwidth\relax}
+\begin{landscape}
+  % Keep the controls in the turned text area. The portrait footer would run sideways.
+  \thispagestyle{empty}
+  \noindent\hspace*{\dimexpr\linewidth-\WideMeasure\relax}%
+  \begin{minipage}[c][\textheight][s]{\WideMeasure}
+  \hypertarget{map}{}\pdfbookmark[1]{四种变换}{overview}
+  \noindent{\small\sffamily\color{patina-muted}沿箭头看定向\hfill 四种变换\par}\smallskip
+  \vspace*{\fill}
+  \noindent\resizebox{\linewidth}{!}{\input{map.inc.tex}}\par
+  \vspace*{\fill}
+  \noindent{\small\sffamily\color{patina-muted}虚线标出原图。投影后，整条带箭头的边缩成一个点。\par}
+  \medskip{\color{patina-guide}\hrule}\smallskip
+  \noindent{\small\sffamily\hyperlink{start}{返回原图}\hfill
+    \color{patina-muted}\thepage\hfill\hyperlink{after}{比较面积}}\par
+  \end{minipage}\par
+\end{landscape}
+\hypertarget{after}{}\pdfbookmark[1]{比较面积}{compare}
+\noindent{\small\sffamily\color{patina-muted}线性代数\hfill 行列式\par}\smallskip
+\noindent{\LARGE\PatinaHeading{同向的两幅图}\par}
+\medskip
+\noindent\begin{minipage}{.47\linewidth}\centering
+\SquareImage[53pt]{1}\par\smallskip
+{\small\sffamily 剪切}
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}\centering
+\SquareImage[53pt]{2}\par\smallskip
+{\small\sffamily 横向拉伸}
+\end{minipage}\par\medskip
+左图把原来的正方形推斜，底和高都没有改变。右图把底拉长了一倍，高仍然是 $1$。两图沿箭头绕行都是逆时针，面积却分别是 $1$ 和 $2$。
+\[
+ \det\begin{pmatrix}1&1\\0&1\end{pmatrix}=1,
+ \qquad
+ \det\begin{pmatrix}2&0\\0&1\end{pmatrix}=2.
+\]
+\subsection*{箭头缩成一个点时呢？}
+回看\hyperlink{map}{上一页的右下角}。投影把正方形压到 $x$ 轴上，面积降为零。此时边界来回走过同一条线段，无法再区分顺时针和逆时针。
+
+\medskip
+\noindent\PatinaEmphasis{再想一步}\quad 先左右翻转，再横向拉伸到两倍。所得图形的面积是多少？沿箭头绕行的方向又如何？
+\end{document}

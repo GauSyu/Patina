@@ -1,0 +1,46 @@
+% All five panels share the same scale. The marked edge runs from (1,0) to (1,1).
+\usetikzlibrary{arrows.meta}
+\providecolor{patina-primary}{gray}{.14}
+\providecolor{patina-accent}{gray}{.35}
+\providecolor{patina-guide}{gray}{.65}
+\providecolor{patina-muted}{gray}{.35}
+\providecolor{patina-ink}{gray}{.05}
+\providecolor{patina-family-petrol-field}{gray}{.91}
+\providecolor{patina-wash}{gray}{.95}
+\providecolor{patina-paper}{gray}{1}
+\newcommand{\SquareImage}[2][41pt]{%
+  \begingroup
+  \ifcase#2\def\ax{1}\def\bx{0}\def\by{1}\def\cx{.5}%
+  \or\def\ax{1}\def\bx{1}\def\by{1}\def\cx{1}%
+  \or\def\ax{2}\def\bx{0}\def\by{1}\def\cx{1}%
+  \or\def\ax{-1}\def\bx{0}\def\by{1}\def\cx{0}%
+  \or\def\ax{1}\def\bx{0}\def\by{0}\def\cx{.5}%
+  \fi
+  \begin{tikzpicture}[x=#1,y=#1,baseline=(current bounding box.center),line join=round,
+    axis/.style={draw=patina-muted,line width=.6pt,-{Stealth[length=3.8pt]}},
+    edge/.style={draw=patina-accent,line width=1.95pt,-{Stealth[length=6.5pt,width=6pt]}}]
+    \path[use as bounding box] (\cx-1.32,-.28) rectangle (\cx+1.32,1.35);
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (\ax,0);
+    \coordinate (Q) at (\ax+\bx,\by);
+    \coordinate (B) at (\bx,\by);
+    \draw[axis] (\cx-1.24,0) -- (\cx+1.29,0);
+    \draw[axis] (0,-.24) -- (0,1.31);
+    \ifnum#2=0\relax
+      \fill[patina-wash] (0,0) rectangle (1,1);
+    \else
+      \fill[patina-family-petrol-field] (O) -- (P) -- (Q) -- (B) -- cycle;
+    \fi
+    \draw[patina-muted,dash pattern=on 2.5pt off 2pt,line width=.85pt] (0,0) rectangle (1,1);
+    \ifnum#2>0\relax
+      \draw[patina-primary,line width=1.3pt] (P) -- (O) -- (B) -- (Q);
+    \fi
+    \ifnum#2=4\relax
+      \draw[patina-primary,line width=2.2pt] (O) -- (P);
+      \fill[patina-accent] (P) circle[radius=2.6pt];
+    \else
+      \draw[edge] (P) -- (Q);
+    \fi
+    \fill[patina-ink] (O) circle[radius=1.35pt];
+  \end{tikzpicture}%
+  \endgroup}

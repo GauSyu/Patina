@@ -1,0 +1,53 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{patina-cjk}[2026/12/13 Patina Chinese reading families]
+\RequirePackage{iftex}
+\RequireXeTeX
+\PassOptionsToPackage{no-math}{fontspec}
+\RequirePackage{xeCJK}
+\newif\ifpatina@long
+\newif\ifpatina@project
+\newif\ifpatina@portable
+\DeclareOption{reading}{\patina@longtrue\patina@projectfalse}
+\DeclareOption{projection}{\patina@longfalse\patina@projecttrue}
+% Preserve the sans body in earlier screen specimens.
+\DeclareOption{screen}{\patina@longfalse\patina@projectfalse}
+\DeclareOption{portable}{\patina@portabletrue}
+\ExecuteOptions{reading}
+\ProcessOptions*\relax
+
+% Choose complete face pairs so headings do not depend on synthetic bold.
+\newif\ifpatina@hira
+\newif\ifpatina@song
+\ifpatina@portable\else
+  \IfFontExistsTF{Hiragino Sans GB}{\patina@hiratrue}{}
+  \IfFontExistsTF{Songti SC}{\patina@songtrue}{}
+\fi
+\ifpatina@hira
+  \setCJKsansfont[BoldFont=HiraginoSansGB-W6,ItalicFont=HiraginoSansGB-W3]{HiraginoSansGB-W3}
+  \setCJKmonofont{HiraginoSansGB-W3}
+  \newCJKfontfamily\PatinaCJKHead[Scale=.94,BoldFont=HiraginoSansGB-W6]{HiraginoSansGB-W6}
+  \ifpatina@long\else
+    \setCJKmainfont[Scale=.94,BoldFont=HiraginoSansGB-W6,ItalicFont=HiraginoSansGB-W3]{HiraginoSansGB-W3}
+  \fi
+\else
+  \setCJKsansfont[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolHei-Regular.otf]{FandolHei-Regular.otf}
+  \setCJKmonofont{FandolHei-Regular.otf}
+  \newCJKfontfamily\PatinaCJKHead[Scale=.94,BoldFont=FandolHei-Bold.otf]{FandolHei-Bold.otf}
+  \ifpatina@long\else
+    \setCJKmainfont[Scale=.94,BoldFont=FandolHei-Bold.otf,ItalicFont=FandolHei-Regular.otf]{FandolHei-Regular.otf}
+  \fi
+\fi
+\newcommand{\PatinaCJKLabel}{\CJKfamily{\CJKsfdefault}}
+\ifpatina@long
+  \ifpatina@song
+    \setCJKmainfont[Scale=.94,BoldFont=STSongti-SC-Bold,ItalicFont=STSongti-SC-Regular]{STSongti-SC-Regular}
+  \else
+    \setCJKmainfont[Scale=.94,BoldFont=FandolSong-Bold.otf,ItalicFont=FandolSong-Regular.otf]{FandolSong-Regular.otf}
+  \fi
+\fi
+\ifpatina@project
+  \let\PatinaCJKQuote\PatinaCJKLabel
+\else
+  \newCJKfontfamily\PatinaCJKQuote{FandolKai-Regular.otf}
+\fi
+\endinput

@@ -1,0 +1,47 @@
+\chapter{镜中失去的方向}\label{ch:mirror}\index{Orientation}
+把薄纸翻过来，笔画一样长，为什么字却反了？
+\section{沿边走一圈}\label{sec:walk}
+从 $p$ 走向 $q$，$r$ 在左手边还是右手边？\par\smallskip
+{\centering
+\refstepcounter{figure}\label{fig:walk}\scalebox{1.10}{\input{diagram.tex}}\par
+{\small\sffamily\color{patina-muted}图 \thefigure\quad 两图的绕行次序都是 $p,q,r,p$。}
+\par}
+\index{Signed area}固定平面上的正方向，令
+\begin{equation}\label{eq:area}
+ A(p,q,r)=\tfrac12\det[\,q-p,\ r-p\,].
+\end{equation}
+\PatinaEmphasis{留意符号}\quad 左图 $A>0$，右图 $A<0$。
+\section{反射与换序}\label{sec:proof}\index{Reflection}
+把直线 $x=0$ 当作镜面。反射 $S$ 只改变第一坐标的符号。用式~\eqref{eq:area} 可以把\hyperref[fig:walk]{图 \ref*{fig:walk}} 中的观察写得更准确。
+\par
+\begin{proposition}\label{prop:mirror}
+对任意三点 $p,q,r$，都有
+\[
+ A(Sp,Sq,Sr)=-A(p,q,r).
+\]
+三点不共线时，反射前后的绕行方向相反。
+\end{proposition}
+\begin{proof}
+记 $u=q-p$，$v=r-p$。反射后，两列的第一项同时变号，故
+\[
+ 2A(Sp,Sq,Sr)=
+ \begin{vmatrix}-u_1&-v_1\\u_2&v_2\end{vmatrix}
+ =-\begin{vmatrix}u_1&v_1\\u_2&v_2\end{vmatrix}.
+\]
+三点不共线时，上式非零，其符号确定绕行方向。
+\end{proof}
+\PatinaEmphasis{把图留在原处}\quad 若只交换 $q$ 与 $r$，式中的两列也会交换，符号同样改变。反射改变图的位置，换序改变我们的走法。
+\index{Permutation}\section{换个起点，方向会变吗？}\label{sec:tasks}
+\begin{exercise}
+改从 $q$ 出发，经 $r,p$ 回来。证明 $A(q,r,p)=A(p,q,r)$。
+\end{exercise}
+\PatinaEmphasis{提示}\quad 沿用\hyperref[sec:proof]{上一节}的 $u,v$。新的两列分别是 $v-u$ 和 $-u$。
+\begin{exercise}
+令 $p=(0,0)$、$q=(1,0)$、$r=(t,t^2-1)$。何时三点共线？在其余时刻，$r$ 位于有向直线 $pq$ 的哪一侧？
+\end{exercise}
+\subsection*{核对推算}
+换起点后，有
+\[
+ \det[\,v-u,-u\,]=-\det[\,v,u\,]=\det[\,u,v\,].
+\]
+第二题中 $2A=t^2-1$。当 $t=\pm1$ 时三点共线，其中 $t=1$ 时 $r=q$。沿 $p$ 走向 $q$，若 $|t|>1$，$r$ 在左侧。若 $|t|<1$，则在右侧。

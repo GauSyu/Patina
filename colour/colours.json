@@ -1,0 +1,471 @@
+{
+  "title": "Patina · 铜华",
+  "status": "Screen colour specification",
+  "encoding": "8-bit sRGB",
+  "colours": {
+    "mist": {
+      "zh": "雾青",
+      "en": "Mist",
+      "hex": "#DBE8EC"
+    },
+    "ice-blue": {
+      "zh": "冰青",
+      "en": "Ice Blue",
+      "hex": "#7ECBE1"
+    },
+    "lake": {
+      "zh": "湖青",
+      "en": "Lake",
+      "hex": "#2694AE"
+    },
+    "smoke": {
+      "zh": "烟青",
+      "en": "Smoke",
+      "hex": "#4E8FA1"
+    },
+    "peacock": {
+      "zh": "孔雀青",
+      "en": "Peacock",
+      "hex": "#007A92"
+    },
+    "petrol": {
+      "zh": "墨青",
+      "en": "Petrol",
+      "hex": "#154956"
+    },
+    "iron": {
+      "zh": "铁青",
+      "en": "Iron",
+      "hex": "#293A3F"
+    },
+    "ink": {
+      "zh": "墨黑",
+      "en": "Ink",
+      "hex": "#131D20"
+    },
+    "apricot-white": {
+      "zh": "杏白",
+      "en": "Apricot White",
+      "hex": "#FEE8DF"
+    },
+    "pale-copper": {
+      "zh": "浅铜",
+      "en": "Pale Copper",
+      "hex": "#EBAD93"
+    },
+    "persimmon": {
+      "zh": "柿红",
+      "en": "Persimmon",
+      "hex": "#D67042"
+    },
+    "clay": {
+      "zh": "陶褐",
+      "en": "Clay",
+      "hex": "#B17F6A"
+    },
+    "worn-copper": {
+      "zh": "旧铜",
+      "en": "Worn Copper",
+      "hex": "#88695C"
+    },
+    "red-ochre": {
+      "zh": "赭红",
+      "en": "Red Ochre",
+      "hex": "#B14500"
+    },
+    "copper": {
+      "zh": "赤铜",
+      "en": "Copper",
+      "hex": "#964722"
+    },
+    "chestnut": {
+      "zh": "栗棕",
+      "en": "Chestnut",
+      "hex": "#633019"
+    },
+    "dark-tea": {
+      "zh": "焦茶",
+      "en": "Dark Tea",
+      "hex": "#332722"
+    },
+    "paper-white": {
+      "zh": "纸白",
+      "en": "Paper White",
+      "hex": "#FAF9F5"
+    },
+    "buff": {
+      "zh": "米黄",
+      "en": "Buff",
+      "hex": "#ECE6CF"
+    },
+    "wheat": {
+      "zh": "麦黄",
+      "en": "Wheat",
+      "hex": "#A5965B"
+    },
+    "old-gold": {
+      "zh": "暗金",
+      "en": "Old Gold",
+      "hex": "#7C6700"
+    },
+    "black-gold": {
+      "zh": "乌金",
+      "en": "Black Gold",
+      "hex": "#3E3822"
+    },
+    "porcelain": {
+      "zh": "瓷白",
+      "en": "Porcelain",
+      "hex": "#F0F6F5"
+    },
+    "seafoam": {
+      "zh": "水绿",
+      "en": "Seafoam",
+      "hex": "#CDECE7"
+    },
+    "celadon": {
+      "zh": "青瓷",
+      "en": "Celadon",
+      "hex": "#B0CFCA"
+    },
+    "ash-green": {
+      "zh": "灰青",
+      "en": "Ash Green",
+      "hex": "#97B0AC"
+    },
+    "turquoise": {
+      "zh": "松石",
+      "en": "Turquoise",
+      "hex": "#5DACA2"
+    },
+    "teal": {
+      "zh": "青绿",
+      "en": "Teal",
+      "hex": "#007F75"
+    },
+    "slate-green": {
+      "zh": "松灰",
+      "en": "Slate Green",
+      "hex": "#476460"
+    },
+    "pine": {
+      "zh": "松柏",
+      "en": "Pine",
+      "hex": "#1F3D39"
+    },
+    "lilac": {
+      "zh": "丁香",
+      "en": "Lilac",
+      "hex": "#EAE2FB"
+    },
+    "wisteria": {
+      "zh": "藤紫",
+      "en": "Wisteria",
+      "hex": "#9785BA"
+    },
+    "iris": {
+      "zh": "鸢尾紫",
+      "en": "Iris",
+      "hex": "#8058BC"
+    },
+    "violet": {
+      "zh": "堇紫",
+      "en": "Violet",
+      "hex": "#6F559A"
+    },
+    "deep-violet": {
+      "zh": "黛紫",
+      "en": "Deep Violet",
+      "hex": "#3B3449"
+    },
+    "cherry-blossom": {
+      "zh": "樱粉",
+      "en": "Cherry Blossom",
+      "hex": "#FBDFE2"
+    },
+    "dusty-rose": {
+      "zh": "豆沙",
+      "en": "Dusty Rose",
+      "hex": "#B3747D"
+    },
+    "carmine": {
+      "zh": "胭脂",
+      "en": "Carmine",
+      "hex": "#924151"
+    },
+    "rosewood": {
+      "zh": "紫檀",
+      "en": "Rosewood",
+      "hex": "#493235"
+    }
+  },
+  "families": {
+    "petrol": {
+      "representative": "petrol",
+      "members": [
+        "mist",
+        "ice-blue",
+        "lake",
+        "smoke",
+        "peacock",
+        "petrol",
+        "iron",
+        "ink"
+      ]
+    },
+    "copper": {
+      "representative": "copper",
+      "members": [
+        "apricot-white",
+        "pale-copper",
+        "persimmon",
+        "clay",
+        "worn-copper",
+        "red-ochre",
+        "copper",
+        "chestnut",
+        "dark-tea"
+      ]
+    },
+    "gold": {
+      "representative": "old-gold",
+      "members": [
+        "paper-white",
+        "buff",
+        "wheat",
+        "old-gold",
+        "black-gold"
+      ]
+    },
+    "teal": {
+      "representative": "teal",
+      "members": [
+        "porcelain",
+        "seafoam",
+        "celadon",
+        "ash-green",
+        "turquoise",
+        "teal",
+        "slate-green",
+        "pine"
+      ]
+    },
+    "violet": {
+      "representative": "violet",
+      "members": [
+        "lilac",
+        "wisteria",
+        "iris",
+        "violet",
+        "deep-violet"
+      ]
+    },
+    "carmine": {
+      "representative": "carmine",
+      "members": [
+        "cherry-blossom",
+        "dusty-rose",
+        "carmine",
+        "rosewood"
+      ]
+    }
+  },
+  "peers": [
+    "petrol",
+    "copper",
+    "violet",
+    "gold",
+    "teal",
+    "carmine"
+  ],
+  "modes": {
+    "day": {
+      "page": {
+        "paper": "paper-white",
+        "text": "ink",
+        "secondary": "slate-green",
+        "rule": "celadon",
+        "tint": "porcelain",
+        "structure": "petrol",
+        "accent": "copper",
+        "inlineReference": "peacock",
+        "inlineTarget": "red-ochre",
+        "essentialLine": "slate-green"
+      },
+      "fields": {
+        "text": "ink",
+        "secondary": "slate-green",
+        "rule": "celadon",
+        "structure": "iron",
+        "accent": "chestnut",
+        "essentialLine": "ink",
+        "inlineReference": "iron",
+        "inlineTarget": "chestnut"
+      },
+      "families": {
+        "petrol": {
+          "foreground": "petrol",
+          "field": "mist",
+          "onField": "iron",
+          "onSolid": "paper-white"
+        },
+        "copper": {
+          "foreground": "copper",
+          "field": "apricot-white",
+          "onField": "chestnut",
+          "onSolid": "paper-white"
+        },
+        "gold": {
+          "foreground": "old-gold",
+          "field": "buff",
+          "onField": "black-gold",
+          "onSolid": "paper-white"
+        },
+        "teal": {
+          "foreground": "teal",
+          "field": "seafoam",
+          "onField": "pine",
+          "onSolid": "paper-white"
+        },
+        "violet": {
+          "foreground": "violet",
+          "field": "lilac",
+          "onField": "deep-violet",
+          "onSolid": "paper-white"
+        },
+        "carmine": {
+          "foreground": "carmine",
+          "field": "cherry-blossom",
+          "onField": "rosewood",
+          "onSolid": "paper-white"
+        }
+      },
+      "favicon": {
+        "body": "iron",
+        "scale": "clay"
+      },
+      "peerStrokes": {
+        "petrol": "petrol",
+        "copper": "chestnut",
+        "violet": "iris",
+        "gold": "old-gold",
+        "teal": "teal",
+        "carmine": "carmine"
+      }
+    },
+    "night": {
+      "page": {
+        "paper": "ink",
+        "text": "porcelain",
+        "secondary": "ash-green",
+        "rule": "slate-green",
+        "tint": "iron",
+        "structure": "ice-blue",
+        "accent": "pale-copper",
+        "inlineReference": "lake",
+        "inlineTarget": "persimmon",
+        "essentialLine": "ash-green"
+      },
+      "fields": {
+        "text": "porcelain",
+        "secondary": "ash-green",
+        "rule": "slate-green",
+        "structure": "mist",
+        "accent": "apricot-white",
+        "essentialLine": "porcelain",
+        "inlineReference": "mist",
+        "inlineTarget": "apricot-white"
+      },
+      "families": {
+        "petrol": {
+          "foreground": "smoke",
+          "field": "iron",
+          "onField": "mist",
+          "onSolid": "ink"
+        },
+        "copper": {
+          "foreground": "clay",
+          "field": "chestnut",
+          "onField": "apricot-white",
+          "onSolid": "ink"
+        },
+        "gold": {
+          "foreground": "wheat",
+          "field": "black-gold",
+          "onField": "buff",
+          "onSolid": "ink"
+        },
+        "teal": {
+          "foreground": "turquoise",
+          "field": "pine",
+          "onField": "seafoam",
+          "onSolid": "ink"
+        },
+        "violet": {
+          "foreground": "wisteria",
+          "field": "deep-violet",
+          "onField": "lilac",
+          "onSolid": "ink"
+        },
+        "carmine": {
+          "foreground": "dusty-rose",
+          "field": "rosewood",
+          "onField": "cherry-blossom",
+          "onSolid": "ink"
+        }
+      },
+      "favicon": {
+        "body": "smoke",
+        "scale": "apricot-white"
+      },
+      "peerStrokes": {
+        "petrol": "ice-blue",
+        "copper": "pale-copper",
+        "violet": "wisteria",
+        "gold": "wheat",
+        "teal": "turquoise",
+        "carmine": "dusty-rose"
+      },
+      "missing": "old-gold"
+    }
+  },
+  "paperweight": {
+    "base": "dark-tea",
+    "face": "iron",
+    "cut": "ink",
+    "shallow": "ink",
+    "shine": "smoke",
+    "line": "smoke",
+    "rail": "ink",
+    "wearShadow": "chestnut",
+    "copper": "worn-copper",
+    "glint": "clay",
+    "lip": "worn-copper",
+    "tail": "ink",
+    "eye": "ink",
+    "gill": "ink"
+  },
+  "crossings": [
+    {
+      "mode": "night",
+      "line": "petrol",
+      "field": "copper",
+      "outline": "porcelain"
+    },
+    {
+      "mode": "night",
+      "line": "carmine",
+      "field": "copper",
+      "outline": "porcelain"
+    }
+  ],
+  "use": [
+    "A name always denotes one sRGB value. Family members run from light to dark in OKLCH. Select by role on the actual surface.",
+    "Use page roles on the reading surface. Use fields on the gentle tint or any family field. On coloured fields keep independent cues for links and focal marks.",
+    "Use foreground for page labels, strokes and solid tabs. Pair it with onSolid inside a solid tab. Pair field with onField for the local title, and use text for extended reading.",
+    "Assign a new group once in peer order, including Petrol and Copper from two categories onward. Preserve each family and marker in every subset, even if neither core family remains. Use equal-width solid lines, markers or direct labels, and a shared tint with peer outlines for areas. Repeat the same line styles across groups to encode states.",
+    "Keep an existing channel assignment. Add no numbering, notation, formatting or marks when only colour is requested.",
+    "Keep the paperweight fixed. Select the favicon pair by its surrounding interface. Data scales are outside this set of named colours."
+  ],
+  "missing": "ink"
+}

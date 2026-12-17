@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>铜华 · 配色校样</title>
+<link rel="icon" href="../web/favicon.ico"><link rel="icon" type="image/svg+xml" href="../web/favicon.svg">
+<link rel="stylesheet" href="../web/colors.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow-wrap:anywhere;font:16px/1.63 -apple-system,"PingFang SC",sans-serif}
+main{width:min(69rem,92%);margin:auto;padding:1.2rem 0 3.5rem}
+nav,footer,.controls{display:flex;align-items:center;gap:.8rem 1.4rem;flex-wrap:wrap}
+nav,footer{font-size:.93rem;border-block-end:1px solid;padding:.8rem 0}
+nav strong{margin-right:auto;font:600 1.36rem Georgia,"Songti SC",serif}
+h1,h2{font-family:"Songti SC",Georgia,serif;font-weight:600;line-height:1.38;margin:1.25em 0 .42em}
+h1{font-size:clamp(1.8rem,4vw,2.35rem)}
+h2{font-size:1.37rem}p{margin:.5rem 0 1rem;max-width:50em}
+button,select{font:inherit;color:inherit;background:var(--patina-paper);border:1px solid;border-radius:3px;padding:.32rem .66rem;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px double;outline-offset:3px}
+label,select,.controls>*{max-width:100%;min-width:0}
+select{display:inline-block}
+.controls{margin:1rem 0}
+#palette{display:grid;gap:.43rem}
+.family{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.43rem}
+button.chip{min-width:0;text-align:left;line-height:1.35;border:0;padding:.55em .65em;position:relative}
+.chip span,.chip code{display:block}.chip code{font: .82em/1.65 Menlo,monospace}
+.chip b{position:absolute;right:.32em;top:.2em;font-size:.83em}
+.chip[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 3px transparent}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+#mix{margin:.8rem 0}
+#mix>div{display:flex;align-items:center;justify-content:center;gap:1em;padding:1.3em 0;flex-wrap:wrap}
+#mix code{font-size:1rem}
+#lines{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--patina-guide);padding:.75rem;gap:.3rem}
+#lines svg{width:100%;max-width:250px}
+#lines>div{text-align:center;overflow:hidden}
+#ratio{font-variant-numeric:tabular-nums}
+#matrix{overflow:auto}
+td,th{text-align:right;padding:.4rem .85rem;border-bottom:1px solid;font-variant-numeric:tabular-nums}
+td button{border:0;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th:first-child{text-align:left}
+.sw{display:inline-block;width:.85em;height:.85em;margin-right:.5em}
+summary{cursor:pointer}details{margin:1.5em 0}code{font-size:.93em}
+@media(max-width:810px){.family{grid-template-columns:repeat(4,1fr)}.family+.family{border-top:1px solid var(--patina-guide);padding-top:.47rem}}
+@media(max-width:480px){main{width:93%}.controls,nav{gap:.55rem}nav strong{flex-basis:100%}.family{gap:.25rem;font-size:.93rem}button.chip{padding:.51em .32em}.chip code{font-size:.75em}#mix>div{flex-direction:column;gap:.3em}.chip b{font-size:.7rem}td,th{padding:.25rem}}
+/* Keep swatches and hex values together under text enlargement. */
+@media(max-width:810px){
+ .family{grid-template-columns:repeat(auto-fill,minmax(min(6.4em,100%),1fr))}
+ .chip b{position:static}
+ .chip code{white-space:nowrap}
+ .chip[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+ .chip span,.chip b{display:inline}
+ .chip span{margin-right:.3em}
+ .chip b{float:right}
+ #mix{grid-template-columns:repeat(auto-fit,minmax(min(7.7rem,100%),1fr))}
+}
+</style></head>
+<body class="patina"><main>
+<nav><strong>铜华　Patina</strong><a href="guide.html">按用途取色</a><a href="scales.html">连续色带</a><a href="../README.md">项目说明</a></nav>
+<h1>两枚颜色，放在一起看</h1>
+<p>先选两色，再切换显示条件。色块、线条和色差会随之变化，色号始终指向原色。日夜切换改变纸面与用途配对，保留你选中的两枚颜色。</p>
+<div class="controls">
+<label>纸面 <select id="surface"><option value="day">浅底</option><option value="night">深底</option></select></label>
+<label>显示 <select id="mode"><option>原色</option><option>红色觉缺陷</option><option>绿色觉缺陷</option><option>蓝色觉缺陷</option><option>灰度</option></select></label>
+<button id="reset">查看行内配色</button>
+</div>
+<section aria-label="选色"><div id="palette"></div></section>
+<h2>并排与细线</h2>
+<div class="controls"><label>A <select id="a"></select></label><label>B <select id="b"></select></label></div>
+<div id="mix" class="pair"></div><div id="lines"></div>
+<p id="ratio" aria-live="polite"></p>
+<h2>按角色比较</h2>
+<p>表中数字为 ΔE₀₀。点数值可把相应两色放到上方比较。数值越小，越要留意同色误认，尤其是细线和小字。</p>
+<label>比较 <select id="lev"><option value="foreground">六族常规前景</option><option value="field">六族衬面</option><option value="onField">六族衬面字</option><option value="peers">六组并列线</option><option value="inline">正文与行内色</option></select></label>
+<div id="matrix"></div>
+<details><summary>怎样读校样</summary>
+<p>原色采用 sRGB。色觉模拟使用 Machado 模型的三类强度 100 结果，裁切到显示范围。灰度由线性相对亮度换算。色差在 D65、2° 下以未取整的模拟结果计算，显示时才取整。对比度按原色计算。</p>
+<p>下载表另列三类模拟各 1 至 100 级中最小的 ΔE₀₀ 及出现条件。P、D、T 依次对应红、绿、蓝色觉缺陷模型。模拟结果只用于提示哪些组合容易混淆。用直标、点形或线型保留独立线索。</p>
+</details>
+<footer><a href="../figures/deltaE00.csv">下载全部配对色差</a><a href="colours.csv">色表 CSV</a><a href="colours.json">色名与用途 JSON</a><a href="../LICENSE.md">© GauSyu</a></footer>
+</main>
+<script>
+const data=@@DATA@@
+const el=k=>document.getElementById(k)
+const {names,display,modes,families,pairs}=data
+const keys=Object.keys(display)
+const name=k=>names[k].zh
+const view=k=>display[k].views[el('mode').selectedIndex]
+const cr=(k,l)=>(Math.max(display[k].y,display[l].y)+.05)/(Math.min(display[k].y,display[l].y)+.05)
+const delta=(k,l)=>k===l?0:(pairs[k+'/'+l]||pairs[l+'/'+k])[el('mode').selectedIndex]
+const info=k=>name(k)+' · '+names[k].hex
+const surface=()=>modes[el('surface').value]
+let next='a'
+el('surface').value=matchMedia('(prefers-color-scheme:dark)').matches?'night':'day'
+for(const id of ['a','b'])for(const k of keys)el(id).add(new Option(info(k),k))
+function pick(k){el(next).value=k;next=next==='a'?'b':'a';draw()}
+function reset(){
+ const p=surface().page
+ el('a').value=p.inlineReference;el('b').value=p.inlineTarget;next='a';el('lev').value='inline';draw()
+}
+for(const f of Object.values(families)){
+ const row=document.createElement('div');row.className='family'
+ for(const k of f.members){
+  const btn=document.createElement('button')
+  btn.className='chip';btn.dataset.key=k;btn.title=names[k].en+' · patina-swatch-'+k
+  btn.innerHTML='<b></b><span>'+name(k)+'</span><code>'+names[k].hex+'</code>'
+  btn.onclick=()=>pick(k);row.appendChild(btn)
+ }
+ el('palette').appendChild(row)
+}
+function draw(){
+ const a=el('a').value,b=el('b').value,z=surface(),p=z.page
+ document.documentElement.dataset.mode=el('surface').value==='day'?'light':'dark'
+ const label=k=>cr(k,'paper-white')>cr(k,'ink')?'paper-white':'ink'
+ for(const btn of el('palette').querySelectorAll('button')){
+  const k=btn.dataset.key
+  btn.style.background=view(k);btn.style.color=view(label(k))
+  btn.setAttribute('aria-pressed', k===a||k===b)
+  btn.querySelector('b').textContent=(k===a?'A':'')+(k===b?'B':'')
+ }
+ el('mix').innerHTML=[a,b].map(k=>'<div style="background:'+view(k)+';color:'+view(label(k))+'"><strong>'+name(k)+'</strong><code>'+names[k].hex+'</code></div>').join('')
+ el('lines').style.background=view(p.paper)
+ el('lines').innerHTML=[a,b].map((k,i)=>'<div><svg viewBox="0 0 206 54" aria-hidden="true" fill="none" stroke="'+view(k)+'"><path d="M6 12H200"/><path d="M6 27H200" stroke-width="2"/><path d="M6 43H200" stroke-width="2" '+(i?'stroke-dasharray="6 4"':'')+'/>'+[48,103,158].map(x=>(i?'<rect x="'+(x-4)+'" y="39" width="8" height="8"':'<circle cx="'+x+'" cy="43" r="4"')+' stroke-width="2" fill="'+view(p.paper)+'"/>').join('')+'</svg></div>').join('')
+ el('ratio').textContent='当前显示的 ΔE₀₀ 为 '+delta(a,b).toFixed(2)+'。原色 A 与 B 的对比度为 '+cr(a,b).toFixed(2)+'∶1。A、B 对纸面分别为 '+cr(a,p.paper).toFixed(2)+'∶1、'+cr(b,p.paper).toFixed(2)+'∶1。'
+ const lev=el('lev').value
+ const group=lev==='inline'?[p.text,p.structure,p.inlineReference,p.accent,p.inlineTarget]:
+  lev==='peers'?data.peers.map(f=>z.peerStrokes[f]):Object.keys(families).map(f=>z.families[f][lev])
+ const th=k=>'<th><span class="sw" style="background:'+view(k)+'"></span>'+name(k)+'</th>'
+ el('matrix').innerHTML='<table><thead><tr><th></th>'+group.map(th).join('')+'</tr></thead><tbody>'+group.map((k,i)=>'<tr>'+th(k)+group.map((l,j)=>'<td>'+(i===j?'—':j>i?'':'<button data-first="'+k+'" data-second="'+l+'" aria-label="'+name(k)+'与'+name(l)+' '+delta(k,l)+'">'+delta(k,l).toFixed(2)+'</button>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+el('matrix').onclick=e=>{
+ const {first,second}=e.target.dataset
+ if(!first)return
+ el('a').value=first;el('b').value=second;next='a';draw();el('mix').scrollIntoView({block:'center'})
+}
+for(const id of ['surface','mode','lev','a','b'])el(id).onchange=draw
+el('reset').onclick=reset
+reset()
+</script></body></html>

@@ -1,0 +1,34 @@
+/* Chinese roles are selected by reading conditions. Keep Latin and math independent. */
+.patina {
+  --pt-roman:Charter,"Bitstream Charter","Iowan Old Style",Georgia;
+  --pt-grotesk:"Helvetica Neue",Arial;
+  --pt-song:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC",SimSun,serif;
+  --pt-hei:"Hiragino Sans GB","PingFang SC","Source Han Sans SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --pt-kai:"Kaiti SC",STKaiti,KaiTi,var(--pt-song);
+  --pt-serif:var(--pt-roman),var(--pt-song);
+  --pt-sans:var(--pt-grotesk),var(--pt-hei);
+  --pt-zh-body:var(--pt-song);
+  --pt-zh-heading:var(--pt-hei);
+  --pt-zh-label:var(--pt-hei);
+  --pt-zh-quote:var(--pt-kai);
+  font-family:var(--pt-roman),var(--pt-zh-body);
+}
+/* The selected body face remains stable when the viewport changes. */
+.patina[data-prose="mixed"] {--pt-zh-body:var(--pt-hei)}
+.patina[data-prose="projection"] {
+  --pt-zh-body:var(--pt-hei);
+  --pt-zh-quote:var(--pt-hei);
+}
+.patina[data-prose="sans"] {
+  --pt-zh-body:var(--pt-hei);
+  --pt-zh-quote:var(--pt-hei);
+  font-family:var(--pt-sans);
+}
+.patina :is(header,nav,footer,button,select,figcaption,.meta,th,.zh-label) {
+  font-family:var(--pt-grotesk),var(--pt-zh-label);
+}
+.patina :is(h1,h2,h3,.zh-heading) {font-family:var(--pt-grotesk),var(--pt-zh-heading)}
+.patina h1 {font-family:var(--pt-roman),var(--pt-zh-heading)}
+.patina[data-prose] :is(h1,h2,h3,.zh-heading):lang(zh):not(.intro h1) {font-weight:700}
+.patina .zh-quote {font-family:var(--pt-roman),var(--pt-zh-quote)}
+.patina code {font-family:ui-monospace,Menlo,Consolas,monospace}

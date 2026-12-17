@@ -1,0 +1,49 @@
+% !TeX program = xelatex
+% A digest of the 18 labels in Xu Gao, Henselian local rings, section 6.
+\documentclass[12pt,lang=en,device=screen,chinesefont=nofont,math=cm]{elegantnote}
+\usepackage{array}
+\usepackage[reading,identity=false]{patina}
+\pagestyle{empty}
+\hypersetup{pdftitle={Henselian local rings. The eighteen conditions},pdfauthor={Adapted from Xu Gao},pdfstartview=Fit}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Idem}{Idem}
+\newcommand{\Htag}[1]{\textcolor{patina-primary}{\sffamily\bfseries #1}}
+\newcommand{\minorline}{\noalign{\vskip 3pt{\color{patina-guide}\hrule height .35pt}\vskip 3pt}}
+\newcommand{\band}[1]{\par\vskip 12pt\noindent{\color{patina-primary}\bfseries\sffamily #1\par}\vskip 3pt}
+\newcommand{\keyrow}[2]{\par\noindent\makebox[30pt][l]{\Htag{#1}}#2\par}
+\begin{document}
+\setlength{\parskip}{0pt}
+\setlength{\baselineskip}{18.5pt}
+\pdfbookmark[0]{The eighteen conditions}{index}
+\noindent{\small\sffamily\color{patina-muted}Xu Gao\quad / \quad Henselian local rings\hfill Review sheet\quad / \quad\S\S1--6\par}\smallskip
+
+\noindent{\LARGE\PatinaHeading{Eighteen conditions for a local ring}\par}
+\smallskip
+\noindent Let $(R,\mathfrak m,\kappa)$ be local. A bar denotes reduction modulo $\mathfrak m$. Write $S=\Spec R$ and $s=\Spec\kappa$.
+\band{Finite algebras\quad / \quad Read across to vary the class of $A$}
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccc@{}}
+\hline
+\strut Condition on $A$ & $R[T]/(f)$, $f$ monic & Finite free & Finite\\
+\minorline
+$\Idem(A)\longrightarrow\Idem(\bar A)$ is bijective &\Htag{I1}&\Htag{I2}&\Htag{I3}\\
+\minorline
+$\pi_0(\Spec\bar A)\longrightarrow\pi_0(\Spec A)$ is bijective &\Htag{C1}&\Htag{C2}&\Htag{C3}\\
+\minorline
+$A\xrightarrow{\sim}\prod_{\mathfrak n\ {\rm maximal}}A_{\mathfrak n}$ by localization &\Htag{F$'$1}&\Htag{F$'$2}&\Htag{F$'$3}\\
+\minorline
+$A$ is a product of local rings &\Htag{F1}&\Htag{F2}&\Htag{F3}\\
+\minorline
+\end{tabular*}
+\band{Monic polynomials\quad / \quad $f\in R[T]$}
+\keyrow{P$'$1}{Every simple root of $\bar f$ in $\kappa$ lifts to a root of $f$ in $R$.}
+\noindent For the next three conditions fix any factorization $\bar f=g_0h_0$ with $g_0,h_0$ coprime in $\kappa[T]$.
+\keyrow{P$'$2}{The factorization lifts to $f=gh$ with $\bar g=g_0$ and $\bar h=h_0$.}
+\keyrow{P$'$3}{Such a lift exists with $\deg g=\deg g_0$.}
+\keyrow{P$'$4}{A lift as in \Htag{P$'$2} exists with $(g,h)=R[T]$.}
+\band{\'Etale morphisms\quad / \quad $g\colon X\to S$}
+\keyrow{E1}{Every $\kappa$-point of $X$ over $s$ extends to a section of $g$.}
+\keyrow{E2}{Every section of $g_s\colon X_s\to s$ lifts to a section of $g$.}
+\bigskip
+{\color{patina-primary}\hrule}\medskip
+\noindent\PatinaEmphasis{The last step in \S6}\quad Lift a simple root to obtain a section. \quad $\mathrm{P}'1\Rightarrow\mathrm{E}2$.
+\end{document}

@@ -1,0 +1,54 @@
+% !TeX program = xelatex
+\documentclass[12pt,lang=cn,device=pad,chinesefont=nofont,math=cm]{elegantnote}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\usepackage[reading,navigation,paperweight]{patina}
+
+\hypersetup{pdftitle={沿哪边走？}}
+\begin{document}
+\hypertarget{start}{}
+\section*{沿哪边走？}
+从 $p$ 走到 $q$，再经过 $r$ 回到 $p$。在两张图里各走一遍，先判断方向，再核对算式。
+\begin{center}
+\input{diagram.tex}\par
+{\sffamily\small\color{patina-muted}虚线是镜面。箭头标出每一步的走向。}
+\end{center}
+\subsection*{01\quad 先看图}
+每次从 $p$ 走到 $q$ 时，$r$ 各在身体的哪一侧？只记录三段路程，能判断自己走的是哪张图吗？
+\subsection*{02\quad 再算一次}
+取 $p=(-4,0)$、$q=(-1,0)$、$r=(-3,2)$。把每个点的第一坐标取相反数，比较两次得到的
+\[
+ A(p,q,r)=\tfrac12\det[\,q-p,\ r-p\,].
+\]
+\vfill\noindent{\small\sffamily\PatinaEmphasis{先想一想，再翻页。}\hfill\hyperlink{answer}{查看推算与追问}}
+\clearpage
+\hypertarget{answer}{}
+\section*{长度相同，转向相反}
+沿 $p$ 走向 $q$，左图中的 $r$ 在左手边，右图中的 $r$ 在右手边。只看路程，两次记录逐项相同。\par\smallskip
+{\centering
+\begin{tikzpicture}[x=1.17cm,y=1.17cm,font=\small]
+\draw[patina-muted,densely dashed] (0,-.25)--(0,2.35);
+\foreach \d/\i/\pair in {-1/1/petrol,1/2/copper}{
+  \begin{scope}[xscale=\d]
+    \coordinate (p) at (4,0);\coordinate (q) at (1,0);\coordinate (r) at (3,2);
+    \fill[patina-family-\pair-field] (p)--(q)--(r)--cycle;
+    \draw[patina-peer-\pair,very thick] (p)--(q)--(r)--cycle;
+    \draw[patina-peer-\pair,very thick,-stealth] (p)--(2.35,0);
+    \node[below] at (p) {$p$};\node[below] at (q) {$q$};\node[above] at (r) {$r$};
+    \node[patina-family-\pair-on-field] at (2.7,.62) {$\ifnum\i=1 A=3\else A'=-3\fi$};
+  \end{scope}}
+\end{tikzpicture}\par}
+\subsection*{算式里哪一项变了？}
+原来的两列是 $(3,0)$ 和 $(1,2)$。反射后，两列的第一项都变号。
+\[
+ \begin{aligned}
+ A&=\tfrac12\bigl(3\cdot2-0\cdot1\bigr)=3,\\[5pt]
+ A'&=\tfrac12\bigl((-3)\cdot2-0\cdot(-1)\bigr)=-3.
+ \end{aligned}
+\]
+\PatinaEmphasis{结论}\quad 数值的大小记录面积，正负号记录绕行方向。
+\subsection*{03\quad 再问一步}
+保持图中三点不动，改从 $q$ 走向 $r$，再经 $p$ 回来。符号会变吗？如果改成从 $q$ 走向 $p$ 呢？
+\par\smallskip\noindent{\small\hyperlink{start}{回看原图}\quad 讨论时先说明行走的次序。}
+\end{document}

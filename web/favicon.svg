@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-labelledby="name">
+<title id="name">Patina · 铜华</title>
+<style>.p{fill:#293A3F}.c{fill:#B17F6A}@media (prefers-color-scheme:dark){.p{fill:#4E8FA1}.c{fill:#FEE8DF}}</style>
+<path class="p" d="M0 3Q.27 0 3.42 0C8.46 1.67 9 4.8 4.07 6.54Q3.12 4.28 0 3Z
+M6.23 0H12.65Q15.75 0 16 3.04Q15.21 4.9 13.13 6.09Q11.92 3.87 8.65 2.84Q8.09 1.23 6.23 0Z
+M0 4.48C3.56 6.11 4.24 9.07 1.74 12H0Z
+M16 5.2V12H12.09Q14.44 9.66 13.65 7.24Q15.12 6.4 16 5.2Z
+M4.46 7.8Q8.15 6.48 8.72 4.2Q11.79 5.16 12.39 7.1C12.97 8.96 12.04 10.69 10.18 12H3.42Q4.97 9.87 4.46 7.8Z
+M0 13H16V13.5Q16 16 13.5 16H2.5Q0 16 0 13.5Z"/>
+<path class="c" d="M3.42 12C5.87 8.62 10.09 9.51 12.08 6.38Q12.27 6.66 12.39 7.1C12.97 8.96 12.04 10.69 10.18 12Z"/>
+</svg>

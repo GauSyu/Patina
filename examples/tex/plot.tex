@@ -1,0 +1,13 @@
+% !TeX program = xelatex
+\documentclass[border=8pt]{standalone}
+\usepackage[pgfplots,typography,math,cjk=false]{patina}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[patina,patina marks,label style={text=patina-ink},width=132mm,height=84mm,xlabel={$x$},ylabel={$y$},xmin=0,xmax=1.1,ymin=0,ymax=7,xtick={0,.5,1},ytick=\empty]
+\pgfplotsinvokeforeach{1,...,6}{
+\addplot+[domain=0.05:.94,samples=31,mark repeat=5] {7-#1 + .24*sin(360*x)} node[right,pos=1,patina-ink] {$f_{#1}$};
+}
+\end{axis}
+\end{tikzpicture}
+\end{document}

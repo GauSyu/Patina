@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galois Correspondences I · Galois Connections</title>
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 64x64" href="../favicon.ico">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
+<link rel="stylesheet" href="../layout.css">
+<link rel="stylesheet" href="../identity.css">
+<link rel="stylesheet" href="../body.css">
+<link rel="stylesheet" href="../math.css">
+<link rel="stylesheet" href="../colors.css">
+<script defer src="../reader.js"></script>
+<style>
+.patina article{line-height:1.66}
+.patina header{margin-bottom:1.9em}
+.patina .byline{margin:.8rem 0 2rem}
+.patina .term{font-family:var(--pt-grotesk);font-weight:600;font-size:.9em;margin-right:.25em}
+.patina ul{padding-left:1.25em}
+.patina li{margin-block:.35em}
+.patina li::marker{color:var(--patina-primary)}
+.patina .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14em,100%),1fr));margin-block:1.1em;gap:.75em .25em}
+.patina .pair .display{margin:0;padding:.25em 0}
+/* Contain a long expression even before the resize observer runs. */
+.patina .reading-copy span:has(> math){display:inline-block;max-inline-size:100%;white-space:nowrap;overflow-x:auto;vertical-align:middle}
+.patina .reading-copy span:has(> math):not(.math-scroll){vertical-align:baseline;overflow:clip}
+.patina .note{margin-top:1.4em}
+@media(max-width:30rem){.patina article h1{font-size:1.7em}.patina header{margin-bottom:1.4em}}
+</style>
+</head>
+<body class="patina" data-prose="reading" id="top">
+<main>
+<header>
+<span class="primary">Galois Correspondences I</span>
+<div class="actions">
+<label><select data-setting="mode" aria-label="Theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label><select data-setting="prose" aria-label="Typeface"><option value="reading">Serif</option><option value="sans">Sans serif</option></select></label>
+</div>
+</header>
+<article>
+<div class="reading-copy">
+<h1>Galois Connections</h1>
+<div class="meta byline">Gau, Syu　/　<time datetime="2016-01-23">23 January 2016</time>　/　Excerpt</div>
+<p id="connection"><strong class="term primary">Definition.</strong> An <em>(antitone) Galois connection</em> is a dual adjunction between posets. In other words, a Galois connection consists of the following data.</p>
+<ul>
+<li>Two posets <math><mi>A</mi></math> and <math><mi>B</mi></math></li>
+<li>Two order-reversing maps <math><mi>f</mi><mo lspace="0.15em" rspace="0.25em">:</mo><mi>A</mi><mo>→</mo><mi>B</mi></math> and <math><mi>g</mi><mo lspace="0.15em" rspace="0.25em">:</mo><mi>B</mi><mo>→</mo><mi>A</mi></math></li>
+</ul>
+<p>These maps satisfy <math><mi>a</mi><mo>≤</mo><mi>g</mi><mo lspace="0" rspace="0">(</mo><mi>f</mi><mo lspace="0" rspace="0">(</mo><mi>a</mi><mo lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">)</mo></math> and <math><mi>b</mi><mo>≤</mo><mi>f</mi><mo lspace="0" rspace="0">(</mo><mi>g</mi><mo lspace="0" rspace="0">(</mo><mi>b</mi><mo lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">)</mo></math> for all <math><mi>a</mi><mo>∈</mo><mi>A</mi></math> and <math><mi>b</mi><mo>∈</mo><mi>B</mi></math>.</p>
+<p>One can see that <math><mi>f</mi></math> and <math><mi>g</mi></math> automatically satisfy the <em>triangle identities</em></p>
+<div class="pair accent">
+<div class="display" tabindex="0"><math display="block"><mi>f</mi><mo>∘</mo><mi>g</mi><mo>∘</mo><mi>f</mi><mo>=</mo><mi>f</mi></math></div>
+<div class="display" tabindex="0"><math display="block"><mi>g</mi><mo>∘</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>=</mo><mi>g</mi></math></div>
+</div>
+<p>and thus form a dual adjunction between posets.</p>
+<p id="correspondence"><strong class="term primary">Definition.</strong> An <em>(antitone) Galois correspondence</em> is a dual adjoint equivalence between posets, that is, a Galois connection such that <math><mi>f</mi><mo>∘</mo><mi>g</mi><mo>=</mo><mn>1</mn></math> and <math><mi>g</mi><mo>∘</mo><mi>f</mi><mo>=</mo><mn>1</mn></math>.</p>
+<p>One can verify the following basic fact.</p>
+<p><strong class="term primary">Proposition.</strong> Any Galois connection <math><mo lspace="0" rspace="0">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>f</mi><mo>,</mo><mi>g</mi><mo lspace="0" rspace="0">)</mo></math> induces a Galois correspondence <math><mo lspace="0" rspace="0">(</mo><mi>g</mi><mo lspace="0" rspace="0">(</mo><mi>B</mi><mo lspace="0" rspace="0">)</mo><mo>,</mo><mi>f</mi><mo lspace="0" rspace="0">(</mo><mi>A</mi><mo lspace="0" rspace="0">)</mo><mo>,</mo><mi>f</mi><mo>,</mo><mi>g</mi><mo lspace="0" rspace="0">)</mo></math>.</p>
+<p>Recall that a dual adjoint functor maps colimits to limits and gives canonical morphisms from colimits to the image of limits. Thus we have the following.</p>
+<p><strong class="term primary">Proposition.</strong> Let <math><mo lspace="0" rspace="0">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>f</mi><mo>,</mo><mi>g</mi><mo lspace="0" rspace="0">)</mo></math> be a Galois connection. For families <math><msub><mi>a</mi><mi>i</mi></msub><mo>∈</mo><mi>A</mi></math> and <math><msub><mi>b</mi><mi>j</mi></msub><mo>∈</mo><mi>B</mi></math>, the following relations hold whenever the indicated suprema and infima exist.</p>
+<div class="pair">
+<div class="display" tabindex="0"><math display="block"><mi>f</mi><mo lspace="0" rspace="0">(</mo><mo>sup</mo><mo lspace="0" rspace="0">{</mo><msub><mi>a</mi><mi>i</mi></msub><mo lspace="0" rspace="0">}</mo><mo lspace="0" rspace="0">)</mo><mo>=</mo><mo>inf</mo><mo lspace="0" rspace="0">{</mo><mi>f</mi><mo lspace="0" rspace="0">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">}</mo></math></div>
+<div class="display" tabindex="0"><math display="block"><mi>f</mi><mo lspace="0" rspace="0">(</mo><mo>inf</mo><mo lspace="0" rspace="0">{</mo><msub><mi>a</mi><mi>i</mi></msub><mo lspace="0" rspace="0">}</mo><mo lspace="0" rspace="0">)</mo><mo>≥</mo><mo>sup</mo><mo lspace="0" rspace="0">{</mo><mi>f</mi><mo lspace="0" rspace="0">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">}</mo></math></div>
+<div class="display" tabindex="0"><math display="block"><mi>g</mi><mo lspace="0" rspace="0">(</mo><mo>sup</mo><mo lspace="0" rspace="0">{</mo><msub><mi>b</mi><mi>j</mi></msub><mo lspace="0" rspace="0">}</mo><mo lspace="0" rspace="0">)</mo><mo>=</mo><mo>inf</mo><mo lspace="0" rspace="0">{</mo><mi>g</mi><mo lspace="0" rspace="0">(</mo><msub><mi>b</mi><mi>j</mi></msub><mo lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">}</mo></math></div>
+<div class="display" tabindex="0"><math display="block"><mi>g</mi><mo lspace="0" rspace="0">(</mo><mo>inf</mo><mo lspace="0" rspace="0">{</mo><msub><mi>b</mi><mi>j</mi></msub><mo lspace="0" rspace="0">}</mo><mo lspace="0" rspace="0">)</mo><mo>≥</mo><mo>sup</mo><mo lspace="0" rspace="0">{</mo><mi>g</mi><mo lspace="0" rspace="0">(</mo><msub><mi>b</mi><mi>j</mi></msub><mo lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">}</mo></math></div>
+</div>
+<p class="note"><strong class="term primary">Remark.</strong> One can also consider the notions of <em>monotone Galois connections</em> and <em>monotone Galois correspondences</em>.</p>
+</div>
+<div class="paperweight" aria-hidden="true"></div>
+</article>
+<footer><a href="#connection">Connection</a><a href="#correspondence">Correspondence</a><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

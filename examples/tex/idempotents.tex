@@ -1,0 +1,73 @@
+% !TeX program = xelatex
+% Xu Gao, Henselian local rings (2020), selected from sections 3 and 4.
+% Adapted excerpt.
+\documentclass[12pt,lang=en,device=pad,chinesefont=nofont,math=cm]{elegantnote}
+\usepackage{tikz}
+\usetikzlibrary{cd}
+\usepackage[reading,navigation,paperweight]{patina}
+\hypersetup{pdftitle={Correspondence of idempotents},pdfauthor={Xu Gao},pdfstartview=Fit}
+\DeclareMathOperator{\Idem}{Idem}
+\DeclareMathOperator{\Spec}{Spec}
+\begin{document}
+\hypertarget{start}{}\pdfbookmark[0]{Correspondence of idempotents}{excerpt}
+\noindent{\small\sffamily\color{patina-muted}Xu Gao\quad / \quad 2020\hfill Henselian local rings\quad\S4\par}\smallskip
+
+\noindent{\LARGE\PatinaHeading{Correspondence of idempotents}\par}
+\smallskip
+\noindent Let $(R,\mathfrak m,\kappa)$ be a local ring. For any finite $R$-algebra $A$, write $\bar A=A/\mathfrak m A$. Recall that an element $a$ of $A$ is said to be \emph{idempotent} if $a^2=a$. Use $\Idem(A)$ to denote the set of idempotents in $A$.
+
+The canonical map $A\to\bar A$ maps idempotents to idempotents. Hence we have a canonical map
+\[
+  \Phi\colon\Idem(A)\longrightarrow\Idem(\bar A).
+\]
+\noindent\textcolor{patina-primary}{\bfseries Lemma 4.1.}\quad
+\emph{The canonical map $\Phi$ is injective.}
+\begin{proof}
+Suppose $a,b$ are two idempotents in $A$ such that $\bar a=\bar b$. Note that
+\[
+ \begin{aligned}
+ (a-b)^3&=a^3-3a^2b+3ab^2-b^3\\
+        &=a-3ab+3ab-b=a-b.
+ \end{aligned}
+\]
+Hence $(a-b)\bigl(1-(a-b)^2\bigr)=0$.
+Since $a-b\in\mathfrak m A\subseteq\mathfrak n$ for any maximal ideal $\mathfrak n$ of $A$, we can conclude that $1-(a-b)^2$ is a unit. Hence $a=b$.
+\end{proof}
+\medskip
+\noindent The following conditions require $\Phi$ to be bijective for every $A$ in the indicated class.
+\par\smallskip
+\noindent\begin{tabular}{@{}l@{\quad}l@{}}
+\textcolor{patina-primary}{\sffamily\bfseries I1} & $A=R[T]/(f)$ with $f$ monic.\\
+\textcolor{patina-primary}{\sffamily\bfseries I2} & $A$ finite free over $R$.\\
+\textcolor{patina-primary}{\sffamily\bfseries I3} & $A$ finite over $R$.
+\end{tabular}\par\medskip
+\noindent\hyperlink{clopen}{\PatinaEmphasis{What does bijectivity mean geometrically?}}
+\newpage
+\hypertarget{clopen}{}\pdfbookmark[1]{Clopen subsets}{clopens}
+\noindent{\small\sffamily\color{patina-muted}Xu Gao\quad / \quad 2020\hfill Henselian local rings\quad\S4\par}\smallskip
+
+\noindent{\LARGE\PatinaHeading{Clopen subsets}\par}
+\smallskip
+\noindent We have the following geometric interpretation of the set $\Idem(A)$.
+
+\smallskip
+\noindent\textcolor{patina-primary}{\bfseries Lemma 4.2.}\quad
+\emph{Let $A$ be a ring. The map $a\mapsto D(a)$ gives a one-to-one correspondence between $\Idem(A)$ and the set of clopen subsets of $\Spec(A)$.}
+\begin{proof}
+For an idempotent $a$, $D(1-a)$ is precisely the complement of $D(a)$.
+% The converse is expanded here from the original one-line proof.
+Conversely, on a clopen subset and its complement the constant sections $1$ and $0$ glue to a unique idempotent. These constructions are inverse.
+\end{proof}
+Now we can translate $\Phi$ into geometric terms. Put $X=\Spec(A)$ and $X_s=\Spec(\bar A)$ for our finite $R$-algebra.
+\[
+ \begin{tikzcd}[column sep=4em,row sep=1.7em]
+ \Idem(A)\arrow[r,"\Phi"]\arrow[d,"\sim"'] &
+ \Idem(\bar A)\arrow[d,"\sim"]\\
+ \mathcal P(\pi_0(X))\arrow[r,"\phi^*"'] &
+ \mathcal P(\pi_0(X_s))
+ \end{tikzcd}
+\]
+Both rings have finitely many maximal ideals. Since each connected component contains a closed point, there are only finitely many components. Hence they are clopen, and every union of components is clopen. Thus $\Phi$ is precisely pullback by the map
+$\phi\colon\pi_0(X_s)\to\pi_0(X)$. Consequently, \textcolor{patina-accent}{$\Phi$ is bijective if and only if $\phi$ is bijective.}
+\par\smallskip\noindent{\small\hyperlink{start}{Lemma 4.1}}
+\end{document}

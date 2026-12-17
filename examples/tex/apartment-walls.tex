@@ -1,0 +1,22 @@
+% All four drawings use equal scales in the two directions.
+\newcommand{\wallpanel}[3]{%
+  \begin{minipage}[t]{.485\linewidth}\centering
+  \begin{tikzpicture}[x=24pt,y=24pt,draw=patina-primary,line width=.83pt]
+    \path[use as bounding box] (-3.3,-3.3) rectangle (3.3,3.3);
+    \begin{scope}
+      \clip (-3.26,-3.26) rectangle (3.26,3.26);
+      #1
+    \end{scope}
+  \end{tikzpicture}\par\smallskip
+  {\color{patina-primary}#2}\par{\small #3\par}
+  \end{minipage}}
+\newcommand{\parallelwalls}{\foreach \i in {-3,...,3}{\draw (\i,-3.3)--(\i,3.3);}}
+\newcommand{\gridwalls}{\parallelwalls\foreach \i in {-3,...,3}{\draw (-3.3,\i)--(3.3,\i);}}
+\noindent\wallpanel{\parallelwalls}{$\widetilde A_1\times\mathbf 0$}{Non-essential}\hfill
+\wallpanel{\gridwalls}{$\widetilde A_1\times\widetilde A_1$}{Reducible}\par\bigskip
+\noindent\wallpanel{\foreach \a in {30,90,150}{\draw (\a:5)--(\a+180:5);}}{$A_2$}{Spherical}\hfill
+\wallpanel{\gridwalls
+  \foreach \i in {-6,-4,...,6}{
+   \draw (-4,\i-4)--(4,\i+4) (-4,\i+4)--(4,\i-4);
+  }
+  \filldraw[fill=patina-accent,draw=patina-paper,line width=1pt] (1,0) circle (3.6pt);} {$\widetilde C_2$}{Affine}\par

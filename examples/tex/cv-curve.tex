@@ -1,0 +1,19 @@
+% !TeX program = xelatex
+\documentclass[a5paper,12pt]{curve}
+\usepackage[scale=.80]{geometry}
+\usepackage[color,typography]{patina}
+\usepackage[hidelinks]{hyperref}
+\leftheader{{\LARGE\bfseries\color{patina-primary}Xu Gao}\\[3pt]学术资料选录}
+\rightheader{\href{https://github.com/GauSyu/SmallNotes}{\textcolor{patina-reference}{Small Notes}}}
+\rubricfont{\large\bfseries\color{patina-primary}}
+\rubricalignment{l}
+\keyfont{\color{patina-muted}}
+\prefix{\textcolor{patina-accent}{\textbullet}}
+\linespread{1.15}
+\begin{document}
+\setlength{\rubricafterspace}{.7em}
+\renewcommand{\arraystretch}{1.33}
+\makeheaders
+\makerubric{cv-courses}
+\makerubric{cv-notes}
+\end{document}
