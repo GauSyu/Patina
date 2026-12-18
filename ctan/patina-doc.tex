@@ -1,0 +1,521 @@
+% !TeX program = xelatex
+% Copyright (c) 2026 GauSyu. Layout and examples under MIT.
+% Manual text and illustrations under CC BY 4.0. See README.md.
+% Compile twice with XeLaTeX. The Chinese edition uses the same source.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=178mm,paperheight=242mm,margin=17mm,
+  top=19mm,bottom=20mm,headheight=15pt,headsep=9pt,footskip=27pt]{geometry}
+\usepackage{fancyhdr,fancyvrb}
+\usepackage[reading,portable,pgfplots]{patina}
+\pgfplotsset{compat=1.18}
+\usepackage[unicode,colorlinks,bookmarksnumbered=false]{hyperref}
+\ifdefined\PatinaChineseManual
+  \newcommand{\trn}[2]{#2}
+  \hypersetup{pdftitle={铜华 · LaTeX 宏包使用手册},pdflang=zh-CN}
+\else
+  \newcommand{\trn}[2]{#1}
+  \hypersetup{pdftitle={Patina for LaTeX},pdflang=en-GB}
+\fi
+\hypersetup{pdfauthor={GauSyu},pdfsubject={Colour and typography for scholarly work},
+  pdfkeywords={Patina, LaTeX, xcolor, PGFPlots, Beamer}}
+\newcommand{\release}{1.0.1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\def\runningtitle{}
+\newcommand{\tagtext}[1]{{\sffamily\small\color{patina-muted}#1}}
+\fancyhead[L]{\hyperlink{contents}{\sffamily\bfseries\color{patina-primary}Patina}}
+\fancyhead[R]{\tagtext{\runningtitle}}
+\fancyfoot[L]{\tagtext{GauSyu\enspace\textperiodcentered\enspace\release}}
+\fancyfoot[R]{\hyperlink{contents}{\tagtext{\trn{Contents}{目录}}}\quad
+  {\sffamily\bfseries\color{patina-primary}\thepage}}
+\renewcommand{\footrulewidth}{.45pt}
+\renewcommand{\footrule}{\hbox{\color{patina-guide}\rule{\headwidth}{.45pt}}}
+\newcommand{\subhead}[1]{\par\addvspace{10pt}%
+  {\sffamily\bfseries\large\color{patina-primary}#1\par}\nobreak}
+\newcommand{\sheet}[3]{\clearpage
+  \gdef\runningtitle{#2}%
+  \pdfbookmark[0]{#3}{bm#1}\hypertarget{p#1}{}%
+  {\sffamily\bfseries\fontsize{23}{26}\selectfont\color{patina-primary}#3\par}%
+  \vspace{2pt}\noindent\textcolor{patina-accent}{\rule{18mm}{1.5pt}}\par}
+\newcommand{\code}[1]{{\ttfamily\small#1}}
+\newcommand{\cmd}[1]{\code{\textbackslash#1}}
+\newcommand{\token}[1]{\textcolor{patina-primary}{\code{#1}}}
+\DefineVerbatimEnvironment{example}{Verbatim}{fontsize=\small,frame=leftline,
+  rulecolor=\color{patina-accent},xleftmargin=9pt,framesep=7pt,baselinestretch=1.04}
+\newcommand{\pair}[2]{\par\noindent
+  \begin{minipage}[t]{.477\linewidth}\raggedright#1\end{minipage}\hfill
+  \begin{minipage}[t]{.477\linewidth}\raggedright#2\end{minipage}\par}
+\newcommand{\entry}[2]{\par\noindent
+  \vspace{2pt}\begin{minipage}[t]{.276\linewidth}\raggedright\token{#1}\end{minipage}\hfill
+  \begin{minipage}[t]{.705\linewidth}\raggedright#2\end{minipage}\par}
+\newcommand{\navline}[2]{\par\hyperlink{p#1}{%
+  {\sffamily\bfseries\color{patina-accent}0#1}\quad
+  {\sffamily\color{patina-primary}#2}}}
+\newcommand{\splitrule}{\par\vspace{5pt}{\color{patina-guide}\hrule height .45pt}\vspace{5pt}\par}
+% A hairline keeps Paper White visible on its own ground.
+\newcommand{\paint}[3]{\begingroup
+  \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.3pt}%
+  \fcolorbox{patina-guide}{#1}{\rule{0pt}{#3}\hspace{#2}}\endgroup}
+\newcommand{\twocurves}[1]{%
+  \begin{tikzpicture}[x=48mm,y=20mm,baseline=(current bounding box.center)]
+    \path[use as bounding box] (-.06,-.09) rectangle (1.26,1.1);
+    \draw[patina-guide] (0,0) -- (1,0) (0,1) -- (1,1);
+    \draw[patina-peer-petrol,line width=1.35pt] (0,0)
+      .. controls (.3333,0) and (.6667,.3333) .. (1,1);
+    \ifnum#1=1
+      \draw[patina-primary,line width=1.35pt] (0,1)
+        .. controls (.3333,1) and (.6667,.6667) .. (1,0);
+      \fill[patina-accent,draw=patina-paper,line width=1.1pt] (.7071,.5) circle (3.7pt);
+    \else
+      \draw[patina-peer-copper,line width=1.35pt] (0,1)
+        .. controls (.3333,1) and (.6667,.6667) .. (1,0);
+      \node[right,patina-peer-petrol] at (1,1) {$f$};
+      \node[right,patina-peer-copper] at (1,0) {$g$};
+    \fi
+  \end{tikzpicture}}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{\trn{Patina for LaTeX}{铜华使用手册}}{intro}
+\hypertarget{contents}{}%
+{\sffamily\small\bfseries\color{patina-muted}%
+ \trn{LaTeX package guide}{LaTeX 宏包使用手册}\hfill GauSyu\quad\release\par}
+\vspace{10pt}
+{\sffamily\bfseries\fontsize{39}{44}\selectfont\color{patina-primary}%
+ \trn{Patina}{铜华\enspace{\fontsize{25}{28}\selectfont Patina}}\par}
+\vspace{5pt}
+{\large\trn{Petrol gives the page its structure. A touch of Copper draws the eye,
+like a worn spot on a bronze paperweight.}{铜器经年泛青，常拈处仍露着一点赤。把这两种颜色用在书页上，墨青勾勒全篇的层次，赤铜留给值得细看的一处。}\par}
+\vspace{11pt}
+\pair{\twocurves{1}\par\small\trn{Follow the two curves to their intersection. One copper dot marks the spot.}{想让读者看交点，两条线都用墨青，只在相交处点一笔赤铜。}}%
+     {\twocurves{2}\par\small\trn{Compare the curves. Give Petrol and Chestnut the same line width.}{想让读者比较两条曲线，就用墨青和栗棕各画一条等宽实线。}}
+\vspace{10pt}
+\splitrule
+\subhead{\trn{Start with two colours}{从两种颜色开始}}
+\trn{Place \code{patina.sty} and \code{patina-paperweight.pdf} beside the main file or install them in a local TEXMF tree. Try this with any of the three engines on page 8.}
+{将 \code{patina.sty} 与 \code{patina-paperweight.pdf} 放在主文件所在目录，或装入本地 TEXMF 树。可用第八页列出的三种引擎编译下例。}
+\begin{example}
+\documentclass{article}
+\usepackage[color]{patina}
+\begin{document}
+\textcolor{patina-primary}{Outline}
+\textcolor{patina-accent}{Detail}
+\end{document}
+\end{example}
+{\large\textcolor{patina-primary}{Outline}\quad\textcolor{patina-accent}{Detail}\par}
+\subhead{\trn{For a paper with coloured links}{只改论文的链接色}}
+\trn{If you use \code{hyperref} with \code{colorlinks}, add
+\cmd{usepackage[links]\{patina\}} to the preamble. References and URLs
+then appear in \textcolor{patina-reference}{Peacock}. Use \code{[color,links]}
+if you also need the named colours above.}
+{原稿若已启用 \code{hyperref} 的 \code{colorlinks}，只需加载 \cmd{usepackage[links]\{patina\}}。
+已有的链接改用\textcolor{patina-reference}{孔雀青}。若还要取用上例的命名色，则选 \code{[color,links]}。}
+\vfill
+\splitrule
+\pair{\navline{2}{\trn{Loading the package}{加载与组合}}
+      \navline{3}{\trn{Colour on the page}{页面用色}}
+      \navline{4}{\trn{The 39 swatches}{六族与三十九色}}
+      \navline{5}{\trn{Figures and scales}{插图与色带}}}%
+     {\navline{6}{\trn{Text and math fonts}{正文与数学字体}}
+      \navline{7}{\trn{Classes and the paperweight}{文档类与镇纸}}
+      \navline{8}{\trn{Installation and support}{安装与排查}}}
+\vspace{8pt}
+
+\sheet{2}{\trn{Quick reference}{用法速查}}{\trn{Loading the package}{加载与组合}}
+\trn{Load Patina once. With no options, it applies \code{theme}. Once you
+supply an option, list the parts you want. Add \code{theme} explicitly to
+keep the default scheme alongside other options.}
+{每份文档只加载一次铜华。省略选项时，默认启用 \code{theme}。
+写出选项后，按列出的项目启用各项功能。想在换字体或绘图时同时应用默认配色，
+请把 \code{theme} 也写进去。}
+\begin{example}
+\usepackage[theme,pgfplots]{patina}
+\end{example}
+\entry{theme}{\trn{Enable the palette, link colours and supported class colours.
+A plain article keeps its heading styles.}{启用色板、链接配色和文档类支持的颜色设置。普通 article 的标题样式保持原样。}}
+\entry{color}{\trn{Define names with xcolor. Existing definitions win.
+Pass xcolor options before loading Patina.}{用 xcolor 定义色名，保留已有的同名定义。请在加载铜华前设置 xcolor 选项。}}
+\entry{links}{\trn{Set colours for existing hyperref links. This option alone
+loads neither hyperref nor xcolor.}{设置已有链接的颜色。单用此项不加载 hyperref 或 xcolor。}}
+\entry{typography}{\trn{Set text fonts. On XeLaTeX this also selects Chinese
+faces unless you add \code{cjk=false}.}{设置正文字体。XeLaTeX 下还会选择中文字体，可用 \code{cjk=false} 关闭。}}
+\entry{cjk\newline portable}{\trn{Select Chinese fonts with XeLaTeX. Add \code{portable} to
+use Fandol for Chinese across systems.}{用 XeLaTeX 设置中文字体。启用 \code{portable} 后，中文在不同系统上统一使用 Fandol。}}
+\entry{math}{\trn{Select math fonts independently of prose. See
+\hyperlink{p6}{the font table}.}{单独选择数学字体。参见\hyperlink{p6}{字体表}。}}
+\entry{pgfplots}{\trn{Load PGFPlots, the palette, cycles and colour maps.
+It enables \code{color} automatically.}{加载 PGFPlots、色板、绘图循环与色带。此项会启用 \code{color}。}}
+\entry{identity}{\trn{Define the manual mark command. Uses the supplied PDF.}{提供手动放置镇纸的命令，使用随包附带的 PDF。}}
+\entry{navigation\newline paperweight}{\trn{Independent switches for the Elegant
+classes. The latter enables \code{identity}. See \hyperlink{p7}{page 7}.}
+{Elegant 系列的两个独立开关。后者启用 \code{identity}。参见\hyperlink{p7}{第七页}。}}
+\vspace{3pt}
+\subhead{\trn{Presets for reading and projection}{屏幕阅读与投影}}
+\trn{Choose one preset. Both include the theme, text and math settings.
+\code{reading} adds paper and ink to ordinary pages and provides the manual
+mark command. A standalone figure keeps its transparent ground.
+\code{projection} selects type for slides.}
+{两项预设任选其一，都含配色、正文和数学字体。\code{reading} 为普通页面设纸色与墨色，提供手动镇纸命令，
+独立的 standalone 插图仍保留透明底。\code{projection} 选择投影用字。}
+\begin{example}
+\usepackage[reading,math=false,cjk=false]{patina}
+\end{example}
+\trn{Use \code{=false} to disable individual switches. Both presets define
+\cmd{PatinaHeading} and \cmd{PatinaEmphasis}. Each takes one text argument.}
+{各开关可加 \code{=false}，沿用原稿设置。两项预设都提供两个命令，分别为
+\cmd{PatinaHeading} 和 \cmd{PatinaEmphasis}，各接收一段文字。}
+
+\sheet{3}{\trn{Palette}{色板}}{\trn{Colour on the page}{页面用色}}
+\trn{A swatch has one fixed value. A role tells you which colour to use on a
+given surface. The two panels below use the same roles. The foreground
+changes with the paper immediately behind it.}
+{命名色的色值固定。按用途取色时，要看文字或图线所在的那一层底色。
+下面两栏的标题、正文、链接与强调各有相同的用途，在不同底色上用不同的颜色。}
+
+\newcommand{\panel}[2]{\begingroup
+  \setlength{\fboxsep}{9pt}%
+  \colorbox{patina-#1paper}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}
+    \color{patina-#1ink}\raggedright
+    {\sffamily\bfseries\large\color{patina-#1primary}#2\par}
+    \vspace{3pt}\trn{The paths meet at \textcolor{patina-#1accent}{$P$}.
+    See \textcolor{patina-#1reference}{\underline{Figure 2}}.}
+    {两条曲线交于 \textcolor{patina-#1accent}{$P$} 点。
+    见\textcolor{patina-#1reference}{\underline{图二}}。}\par
+    \smallskip\textcolor{patina-#1muted}{\code{patina-#1primary}}
+  \end{minipage}}\endgroup}
+\vspace{5pt}
+\pair{\panel{}{\trn{On light paper}{浅色纸面}}}%
+     {\panel{night-}{\trn{On dark paper}{深色纸面}}}
+\subhead{\trn{Choose a role}{按用途选择}}
+\trn{Use the prefix \code{patina-} for light paper and \code{patina-night-}
+for dark paper. A white diagram embedded in a dark page still uses the
+light roles.}{浅底用 \code{patina-}，深底用 \code{patina-night-}。
+深色页面里嵌入的白底图仍按浅底配色。}\par
+\newcommand{\valuesample}[1]{%
+  \convertcolorspec{named}{#1}{HTML}{\hexvalue}%
+  \raisebox{-1pt}{\paint{#1}{13pt}{9pt}}\thinspace{\ttfamily\footnotesize\#\hexvalue}}
+\newcommand{\roleline}[2]{\code{#1}&
+  \valuesample{patina-#1}&\valuesample{patina-night-#1}& #2\\}
+{\renewcommand{\arraystretch}{1.24}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\tagtext{\trn{Role}{用途标识}}&\tagtext{\trn{Light}{浅底}}&
+  \tagtext{\trn{Dark}{深底}}&\tagtext{\trn{Use}{用途}}\\
+\roleline{paper}{\trn{Page background}{页面底色}}
+\roleline{ink}{\trn{Body text}{正文}}
+\roleline{muted}{\trn{Captions and secondary text}{图注与次要说明}}
+\roleline{primary}{\trn{Headings and main outlines}{标题与主要轮廓}}
+\roleline{accent}{\trn{A focal detail}{重点细节}}
+\roleline{reference}{\trn{References and URLs}{交叉引用、文献引用与网址}}
+\roleline{target}{\trn{Inline emphasis}{作者标出的行内重点}}
+\roleline{line}{\trn{Essential rules and axes}{必要分隔线与坐标轴}}
+\roleline{guide}{\trn{Decorative rules and grids}{装饰线与辅助网格}}
+\roleline{wash}{\trn{A tinted background}{段落衬底}}
+\end{tabular*}\par}
+\subhead{\trn{Tinted and solid surfaces}{浅衬与实底}}
+\trn{On \code{patina-wash} use the \code{patina-field-} text roles.
+For a family label pair \code{-field} with \code{-on-field}. For a solid
+label pair the family colour with \code{-on-solid}. Keep a visible link
+cue such as an underline inside a tinted box.}
+{在 \code{patina-wash} 上用 \code{patina-field-} 系列文字色。
+同一色族的浅衬用 \code{-field} 配 \code{-on-field}，
+实底用色族常规色配 \code{-on-solid}。衬底内的链接还应保留下划线等提示。}
+\begin{example}
+\colorbox{patina-family-petrol-field}{%
+  \textcolor{patina-family-petrol-on-field}{Definition}}
+\end{example}
+{\setlength{\fboxsep}{5pt}\sffamily\small
+\colorbox{patina-family-petrol-field}{\textcolor{patina-family-petrol-on-field}{Definition}}\quad
+\colorbox{patina-family-petrol}{\textcolor{patina-family-petrol-on-solid}{Lemma}}\quad
+\colorbox{patina-family-copper}{\textcolor{patina-family-copper-on-solid}{Theorem}}}
+
+\sheet{4}{\trn{Palette}{色板}}{\trn{The 39 swatches}{六族与三十九色}}
+\trn{Add \code{patina-swatch-} to each name below to request a fixed sRGB
+colour. For example, \code{patina-swatch-copper} always selects Copper.
+Use the family names in the headings for \code{patina-family-} and
+\code{patina-peer-} colours.}
+{色名前加 \code{patina-swatch-} 即取固定色值。
+例如 \code{patina-swatch-copper} 始终指赤铜。
+使用 \code{patina-family-} 或 \code{patina-peer-} 时，后接各栏标题中的英文色族标识。}\par
+\newcommand{\familytitle}[2]{\textcolor{patina-primary}{\bfseries\sffamily
+  \trn{#1}{#2\quad #1}}\par\vspace{3pt}\color{patina-guide}\hrule\color{patina-ink}\vspace{4pt}}
+\newcommand{\swatch}[2]{%
+  \convertcolorspec{named}{patina-swatch-#1}{HTML}{\hexvalue}%
+  \hbox to\linewidth{\raisebox{-2pt}{\paint{patina-swatch-#1}{17pt}{11pt}}\enspace
+    \code{#1}\hfill\trn{}{{\small #2}\enspace}%
+    {\color{patina-muted}\ttfamily\small\#\hexvalue}\rule[-3pt]{0pt}{16pt}}}
+\vspace{7pt}
+\pair{\familytitle{petrol}{墨青}
+\swatch{mist}{雾青}
+\swatch{ice-blue}{冰青}
+\swatch{lake}{湖青}
+\swatch{smoke}{烟青}
+\swatch{peacock}{孔雀青}
+\swatch{petrol}{墨青}
+\swatch{iron}{铁青}
+\swatch{ink}{墨黑}}
+{\familytitle{copper}{赤铜}
+\swatch{apricot-white}{杏白}
+\swatch{pale-copper}{浅铜}
+\swatch{persimmon}{柿红}
+\swatch{clay}{陶褐}
+\swatch{worn-copper}{旧铜}
+\swatch{red-ochre}{赭红}
+\swatch{copper}{赤铜}
+\swatch{chestnut}{栗棕}
+\swatch{dark-tea}{焦茶}}
+\vspace{10pt}
+\pair{\familytitle{violet}{堇紫}
+\swatch{lilac}{丁香}
+\swatch{wisteria}{藤紫}
+\swatch{iris}{鸢尾紫}
+\swatch{violet}{堇紫}
+\swatch{deep-violet}{黛紫}}
+{\familytitle{gold}{暗金}
+\swatch{paper-white}{纸白}
+\swatch{buff}{米黄}
+\swatch{wheat}{麦黄}
+\swatch{old-gold}{暗金}
+\swatch{black-gold}{乌金}}
+\vspace{10pt}
+\pair{\familytitle{teal}{青绿}
+\swatch{porcelain}{瓷白}
+\swatch{seafoam}{水绿}
+\swatch{celadon}{青瓷}
+\swatch{ash-green}{灰青}
+\swatch{turquoise}{松石}
+\swatch{teal}{青绿}
+\swatch{slate-green}{松灰}
+\swatch{pine}{松柏}}
+{\familytitle{carmine}{胭脂}
+\swatch{cherry-blossom}{樱粉}
+\swatch{dusty-rose}{豆沙}
+\swatch{carmine}{胭脂}
+\swatch{rosewood}{紫檀}
+\vspace{8pt}
+{\small\trn{For paired lines on light paper use Petrol and Chestnut.
+Copper itself marks a focal detail.}
+{浅底上两条并列的图线用墨青和栗棕。若只想突出一处细节，则用赤铜。}\par}}
+
+\sheet{5}{\trn{PGFPlots}{PGFPlots}}{\trn{Figures and scales}{插图与色带}}
+\trn{For two or more new categories, start with the Petrol and Copper
+families. Add Violet, Gold, Teal and Carmine in that order. The same
+series keeps its family in every panel, even when other series are absent.}
+{首次为两组或更多对象配色，先用墨青、赤铜两族，再依次加入堇紫、暗金、青绿、胭脂。
+同一对象换图后沿用原来的色族，即使新图只保留其中几组。}
+\newcommand{\strokes}[1]{%
+  \begingroup\setlength{\fboxsep}{6pt}
+  \colorbox{patina-#1paper}{\begin{minipage}{\dimexpr\linewidth-12pt\relax}
+    \begin{tikzpicture}[x=10mm,y=4mm]
+    \foreach \fam [count=\i] in {petrol,copper,violet,gold,teal,carmine}{
+      \draw[patina-#1peer-\fam,line width=1.25pt] (0,-\i) -- (3.4,-\i);
+      \node[anchor=west,inner sep=1pt,text=patina-#1ink,font=\small\ttfamily] at (3.55,-\i) {\fam};
+    }
+    \end{tikzpicture}
+  \end{minipage}}\endgroup}
+\pair{\strokes{}\par\code{patina-peer-petrol}}%
+     {\strokes{night-}\par\code{patina-night-peer-petrol}}
+\subhead{\trn{Continuous curves}{连续曲线}}
+\trn{Load Patina with \code{pgfplots} and set \cmd{pgfplotsset\{compat=1.18\}}.
+The \code{patina} axis style cycles through six solid lines without markers.
+Label the curves directly.}
+{选用 \code{pgfplots}，在导言区设置
+\cmd{pgfplotsset\{compat=1.18\}}。样式 \code{patina} 循环使用六色实线，默认不带标记。名称直接标在线旁。}
+\begin{example}
+\begin{tikzpicture}
+  \begin{axis}[patina,domain=0:1,xmax=1.15,samples=81]
+    \addplot+ {x^2}   node[right] {$f$};
+    \addplot+ {1-x^2} node[above right] {$g$};
+  \end{axis}
+\end{tikzpicture}
+\end{example}
+\trn{Use \code{patina night} on a dark canvas. Set the background of the
+entire figure, including the margins. For sampled paths add
+\code{patina marks} after either style. Space dense markers with
+\code{mark repeat=10}. Slots seven and eight repeat the first two colours
+with different marks. Use labels or split dense plots.}
+{整幅图连同边缘都在深底上时用 \code{patina night}。需要标记时，在相应样式之后加
+\code{patina marks}。密集采样可用 \code{mark repeat=10} 隔点标记。第七和第八项
+重复前两色，标记各异。图线密集时请直接标名或分图。}
+\subhead{\trn{Map a quantity}{连续量的表达}}
+\newcommand{\ramp}[2]{\par\noindent
+  \begin{tikzpicture}[x=1mm,y=1mm,baseline=1mm]
+    \foreach \n in {0,...,127}{%
+      \pgfmathtruncatemacro{\idx}{round(\n/127*1000)}%
+      \pgfplotscolormapaccess[0:1000]{\idx}{patina-#1}%
+      \edef\stripespec{\noexpand\definecolor{stripe}{rgb}{\pgfmathresult}}\stripespec
+      \fill[stripe] ({\n*.39},0) rectangle ++(.40,3.4);}
+  \end{tikzpicture}\quad\code{patina-#1}\hfill{\small #2}\par}
+\ramp{sequential}{\trn{Magnitude}{大小}}
+\ramp{diverging}{\trn{Deviation from a reference}{相对基准的偏差}}
+\ramp{cyclic}{\trn{Phase or direction}{相位或方向}}
+\trn{Set \code{colormap name=patina-diverging}, for instance. Centre the
+data range on the reference. Mark missing values separately.}
+{例如，设 \code{colormap name=patina-diverging}，让基准值位于色带中心。
+缺失值另作标记。}
+
+\sheet{6}{\trn{Typography}{字体}}{\trn{Text and math fonts}{正文与数学字体}}
+\trn{Choose \code{typography} or \code{math} independently. To use both while
+keeping the document colours, load the following combination.}
+{正文字体与数学字体可以单独选用。如果两者都要，又希望保留文档原有的颜色，可采用下面的组合。}
+\begin{example}
+\usepackage[typography,math]{patina}
+\end{example}
+\entry{typography\newline math}{\trn{NewTX text (Termes X) and NewTX math. This pairing also
+applies in \code{projection}. A Beamer theme can still select sans serif.}
+{正文用 NewTX 的 Termes X，数学用 NewTX。投影预设也采用这组搭配。
+Beamer 主题仍可选用无衬线字体。}}
+\entry{reading}{\trn{XCharter text with the Charter option of NewTX math.
+These are the faces used on this page.}{正文用 XCharter，数学用 NewTX 的 Charter 选项。本页即以这组字体排印。}}
+\subhead{\trn{Math alphabets in the reading preset}{阅读预设中的数学字体}}
+\newcommand{\alphabet}[3]{\cmd{#1}&{\large $#2$}& #3\\}
+{\renewcommand{\arraystretch}{1.14}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\alphabet{mathnormal}{\mathnormal{APXZ}}{XCharter Math}
+\alphabet{boldsymbol}{\boldsymbol{APXZ}}{XCharter Math Bold}
+\alphabet{mathrm}{\mathrm{APXZ}}{XCharter Roman}
+\alphabet{operatorname}{\operatorname{APXZ}}{XCharter Roman}
+\alphabet{mathit}{\mathit{APXZ}}{XCharter Italic}
+\alphabet{mathbf}{\mathbf{APXZ}}{XCharter Bold}
+\alphabet{mathsf}{\mathsf{APXZ}}{Latin Modern Sans}
+\alphabet{mathtt}{\mathtt{APXZ}}{Latin Modern Mono}
+\alphabet{mathcal}{\mathcal{APXZ}}{Euler Script}
+\alphabet{mathbfcal}{\mathbfcal{APXZ}}{Euler Script Bold}
+\alphabet{mathscr}{\mathscr{APXZ}}{Boondox Calligraphic}
+\alphabet{mathbfscr}{\mathbfscr{APXZ}}{Boondox Calligraphic Bold}
+\alphabet{mathbb}{\mathbb{APXZ}}{NCMBBr}
+\alphabet{mathbfbb}{\mathbfbb{APXZ}}{New Computer Modern Bold}
+\alphabet{mathfrak}{\mathfrak{APXZ}}{NewTX Fraktur}
+\end{tabular*}\par}
+\trn{These samples use XeLaTeX. The author decides which symbols use each
+alphabet. Patina keeps an existing \code{unicode-math}, \code{newtxmath},
+\code{mathalpha} or \code{eulervm} setup. For other custom setups add
+\code{math=false} to a preset.}
+{此表用 XeLaTeX 排印。每个符号使用哪个命令由作者决定。若已加载
+\code{unicode-math}、\code{newtxmath}、\code{mathalpha} 或 \code{eulervm}，
+铜华沿用已有设置。其他自定义方案可在预设中加 \code{math=false}。}
+\subhead{\trn{Chinese type in XeLaTeX}{XeLaTeX 下的中文字体}}
+\trn{For reading, the preferred faces are Songti SC for prose and Hiragino
+Sans GB for headings and labels. Projection uses Hiragino Sans GB for prose
+as well. Missing faces fall back to Fandol. Use \code{portable} with
+\code{cjk} or a preset to choose Fandol throughout the Chinese text.}
+{屏幕阅读首选宋体（Songti SC）排正文，冬青黑（Hiragino Sans GB）排标题与标注。
+投影时正文也用冬青黑。缺少相应字体时用 Fandol。
+在 \code{cjk} 或预设中加 \code{portable}，中文统一采用 Fandol。}
+\trn{The declarations \cmd{PatinaCJKHead}, \cmd{PatinaCJKLabel} and
+\cmd{PatinaCJKQuote} apply within a group.}{中文标题、标注与短引文分别用
+\cmd{PatinaCJKHead}、\cmd{PatinaCJKLabel} 与 \cmd{PatinaCJKQuote}，请在分组内使用。}
+
+\sheet{7}{\trn{Using existing classes}{兼容已有文档}}{\trn{Classes and the paperweight}{文档类与镇纸}}
+\subhead{\trn{Papers and CVs}{论文与简历}}
+\trn{For \code{article} or \code{amsart}, choose \code{color} for named
+colours alone or \code{links} for existing links. Keep the publisher's
+class and settings. In \code{moderncv}, load Patina after
+\cmd{moderncvstyle\{classic\}} or \cmd{moderncvstyle\{banking\}}.
+For CurVe use the palette with the class's own styling commands.}
+{使用 \code{article} 或 \code{amsart} 时，单用 \code{color} 取色，
+或用 \code{links} 给已有链接配色，保留出版社要求的文档类和设置。
+使用 \code{moderncv} 时，先用 \cmd{moderncvstyle} 选择 Classic 或 Banking，
+再加载铜华。CurVe 可用自身的样式命令取用色板。}
+\subhead{Beamer}
+\begin{example}
+\documentclass{beamer}
+\usetheme{Madrid}
+\usepackage{patina}
+\end{example}
+\trn{This keeps the theme layout and adjusts native colour roles. For
+slide fonts as well, use \code{[projection]}. A theme's own artwork and
+explicit colour values can remain visible.}
+{保留主题的布局，调整 Beamer 原生颜色。若还想使用投影字体，改用 \code{[projection]}。
+主题自带的图案与直接指定的颜色可能保留原貌。}
+\subhead{ElegantBook\enspace\textperiodcentered\enspace ElegantNote}
+\begin{example}
+\documentclass[device=pad,math=cm]{elegantbook}
+\usepackage[reading,navigation,paperweight]{patina}
+\end{example}
+\trn{Use \code{math=cm} when delegating math to Patina. For Chinese with
+XeLaTeX, add \code{lang=cn,chinesefont=nofont} to the class options.
+Use \code{navigation} only if the left footer is free. It links back to
+the opening or to the book's contents when available.}
+{若交由铜华设置数学字体，文档类选 \code{math=cm}。用 XeLaTeX 排中文时，
+另加文档类选项 \code{lang=cn,chinesefont=nofont}。左页脚有空位时，可加
+\code{navigation} 返回章首、篇首或已有的目录。}\par
+\trn{Run LaTeX until references settle. The \code{paperweight} option places
+the mark on the closing rule of a numbered chapter or at the end of a
+note when space permits. It never forces a page break. Full pages, bottom
+floats, footnotes, landscape pages and partial builds can suppress it.}
+{请编译到引用稳定。\code{paperweight} 在编号章末或独立笔记的篇末放置镇纸，
+可用空间不足时跳过，不为图稿另起一页。页底浮图、脚注、横页及局部编译也可能使镇纸省略。}
+\subhead{\trn{Placing the mark yourself}{手动放置}}
+\trn{With \code{identity} or \code{reading}, insert \cmd{PatinaPaperweight}
+in a suitable closing space. Its default width is \code{.30\textbackslash linewidth}.
+For a specific width write \cmd{PatinaPaperweight[42mm]}. The last page of
+this guide uses the installed illustration.}
+{启用 \code{identity} 或 \code{reading} 后，手动放置用 \cmd{PatinaPaperweight}。
+默认宽度为当前行宽的 30\%。指定宽度可写 \cmd{PatinaPaperweight[42mm]}。
+本手册末页的镇纸即取自随包图稿。}\par
+\trn{The package supplies \code{patina-paperweight.pdf}. A local
+\code{paperweight.pdf} takes precedence. If both files are missing,
+Patina warns once and omits the mark.}
+{发行包提供 \code{patina-paperweight.pdf}。主文件旁已有的 \code{paperweight.pdf}
+优先。若两者均缺，铜华提示一次并省去图稿。}
+
+\fancypagestyle{closing}{%
+  \renewcommand{\footrule}{\hbox to\headwidth{%
+    \rlap{\color{patina-line}\rule{\headwidth}{.45pt}}%
+    \hfil\raisebox{.4pt}[0pt][0pt]{\PatinaPaperweight[.30\headwidth]}\hfil}}}
+\sheet{8}{\trn{Reference}{参考}}{\trn{Installation and support}{安装与排查}}
+\thispagestyle{closing}
+\trn{Use a current TeX distribution. The basic palette works with pdfLaTeX,
+XeLaTeX and LuaLaTeX. For a personal installation, locate your TEXMF home
+and put the files in the following subdirectories.}
+{请使用近期的 TeX 发行版。色板支持 pdfLaTeX、XeLaTeX 与 LuaLaTeX。
+个人安装时，先查找 TEXMF 主目录，再将文件放入下列子目录。}
+\begin{example}
+kpsewhich -var-value=TEXMFHOME
+\end{example}
+\entry{tex/latex/patina/}{\code{patina.sty}\quad\code{patina-paperweight.pdf}}
+\entry{doc/latex/patina/}{\trn{Manuals, example, sources, README and licences.}
+{手册、示例、源文件、README 与许可文件。}}
+\subhead{\trn{Install only the dependencies you use}{按用途准备依赖}}
+\entry{color\newline pgfplots}{\trn{The palette uses xcolor. The plot option adds PGFPlots
+and TikZ. Plain TikZ figures can use \code{color} alone.}
+{色板用 xcolor。绘图选项另用 PGFPlots 与 TikZ。
+一般的 TikZ 插图只需启用 \code{color}。}}
+\entry{typography\newline math}{\trn{The font presets use newtx, XCharter, amsmath and
+mathalpha with Euler, Boondox and New Computer Modern blackboard bold.
+Text presets use fontspec on Unicode engines. Chinese selection requires XeLaTeX,
+xeCJK and Fandol.}{字体预设用 newtx、XCharter、amsmath 及 mathalpha，
+并选用 Euler、Boondox 与 New Computer Modern 双线体。Unicode 引擎需 fontspec，
+中文选字需 XeLaTeX、xeCJK 与 Fandol。}}
+\entry{identity}{\trn{Uses graphicx with the supplied vector PDF. The SVG is editable.
+No converter runs during typesetting.}
+{用 graphicx 读取随附的矢量 PDF。SVG 源图可编辑，排版时无需转换。}}
+\subhead{\trn{Check which files TeX found}{检查实际加载的文件}}
+\begin{example}
+kpsewhich patina.sty
+kpsewhich patina-paperweight.pdf
+texdoc patina
+\end{example}
+\trn{A local copy may hide a newer installation. To diagnose an unchanged
+link colour, check \code{colorlinks} and later \cmd{hypersetup} calls.
+For help, send a small example and the engine and package versions to
+the \href{https://github.com/GauSyu/Patina/issues}{issue tracker}.}
+{主文件旁的旧副本可能遮住新安装的版本。链接颜色未变时，检查
+\code{colorlinks} 和之后的 \cmd{hypersetup} 设置。
+可在\href{https://github.com/GauSyu/Patina/issues}{问题页}附简短示例、引擎和宏包版本。}
+\vspace{4pt}\splitrule
+{\small\raggedright
+\trn{GauSyu, \href{https://github.com/GauSyu/Patina}{Patina} (2026).
+MIT for code and colour data.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} for
+the text, illustrations and colour paperweight. Credit the source, link
+the licence and indicate changes.}
+{GauSyu，\href{https://github.com/GauSyu/Patina}{《铜华 · Patina》}（2026）。
+代码与配色数据采用 MIT 许可。说明文字、插图及彩色镇纸采用
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}，
+请保留署名与来源、附许可链接并注明改动。}\par}
+\end{document}

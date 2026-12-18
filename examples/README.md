@@ -385,6 +385,7 @@ At the repository root, run `python3 tools/check.py` to verify styles, themes an
 |---|---|---|
 | 色板或样式 · Palette or styles | `python3 tools/exports.py` | Python 3 |
 | 标识 · Artwork | `python3 tools/marks.py` | CairoSVG, Pillow |
+| LaTeX 发行包 · LaTeX distribution | `python3 tools/ctan.py` | Python 3, TeX Live, texdoc |
 | 色差与模拟 · Colour differences | `python3 tools/proof.py` | NumPy, colorspacious, scikit-image |
 | 演示母版 · Slide master | `python3 tools/talk.py` | Python 3 |
 | Markdown 原文 · Markdown source | `python3 web/markdown/build.py` | Pandoc |
@@ -392,6 +393,10 @@ At the repository root, run `python3 tools/check.py` to verify styles, themes an
 调整色带时先运行 `python3 tools/ramps.py`。更新配色后，生成样式并复核标识与色觉模拟。演示文稿与母版共用版式，修改其中一份时应同步另一份。
 
 After editing the ramps run `python3 tools/ramps.py` first. Regenerate the styles before checking the artwork and simulations. Keep the editable slides and master in sync when changing their layouts.
+
+在仓库根目录运行 `python3 tools/ctan.py`，会将宏包、镇纸、[手册源码与示例](../ctan/)及许可打包为 `build/ctan/patina.zip`。用 `python3 tools/ctan.py --check` 在临时 TEXMF 树中复核现有压缩包。两条命令都只在本地运行。
+
+Run `python3 tools/ctan.py` at the repository root to build `build/ctan/patina.zip` with the package, paperweight, [manuals and example](../ctan/) and licences. Use `python3 tools/ctan.py --check` to test an existing archive in a temporary TEXMF tree. Both commands run locally.
 
 用 `python3 tools/ramps.py --check` 复核色带表与测量值，用 `python3 tools/check-figures.py` 实测 Matplotlib 的线组、色带和掩码。两者需要 NumPy、SciPy、scikit-image 和 colorspacious，后者还需要 Matplotlib 3.7 或更新版本。
 

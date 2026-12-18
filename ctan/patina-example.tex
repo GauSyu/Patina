@@ -1,0 +1,58 @@
+% !TeX program = pdflatex
+% Copyright (c) 2026 GauSyu. Code under MIT. Text and drawings under CC BY 4.0.
+% Run pdflatex patina-example.tex with the two runtime files installed.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=178mm,paperheight=222mm,margin=19mm]{geometry}
+\usepackage[theme,pgfplots,identity]{patina}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks]{hyperref}
+\hypersetup{pdfauthor={GauSyu},pdftitle={Patina - One crossing, two readings}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\begin{document}
+\pagecolor{patina-paper}\color{patina-ink}
+{\sffamily\small\color{patina-muted}Patina\hfill PGFPlots\par}
+\medskip
+{\sffamily\bfseries\huge\color{patina-primary}One crossing, two readings\par}
+For $0\leq x\leq 1$, let $f(x)=x^2$ and $g(x)=1-x^2$.
+Does the reader need to find a point or follow a curve?
+
+\pgfplotsset{comparison/.style={
+  patina,width=\linewidth,height=47mm,domain=0:1,samples=81,
+  xmin=0,xmax=1.15,ymin=0,ymax=1.15,xtick={0,1},ytick={1}}}
+
+{\sffamily\bfseries\color{patina-primary}Where do the curves meet?\par}
+\begin{tikzpicture}
+  \begin{axis}[comparison]
+    \addplot[patina-primary] {x^2};
+    \addplot[patina-primary] {1-x^2};
+    \addplot[only marks,mark=*,mark size=2.9pt,patina-accent]
+        coordinates {(0.70710678,0.5)};
+    \node[anchor=west,xshift=15pt,patina-accent]
+        at (axis cs:0.70710678,0.5) {$P$};
+  \end{axis}
+\end{tikzpicture}
+
+Solving $x^2=1-x^2$ gives \textcolor{patina-accent}{$P=(1/\sqrt{2},1/2)$}.
+Both paths lead the eye to one point.
+
+{\sffamily\bfseries\color{patina-primary}Which curve lies higher?\par}
+\begin{tikzpicture}
+  \begin{axis}[comparison]
+    \addplot+ {x^2} node[right] {$f$};
+    \addplot+ {1-x^2} node[above right] {$g$};
+  \end{axis}
+\end{tikzpicture}
+
+For $x<1/\sqrt{2}$, $g$ lies above $f$. To the right of $P$, $f$ lies above $g$. Each line has its own colour
+and a label. Both have the same width.
+
+\vfill
+{\small\color{patina-muted}GauSyu \quad
+\href{https://github.com/GauSyu/Patina}{Patina} \quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\medskip
+\hbox to\linewidth{\rlap{\color{patina-line}\rule{\linewidth}{.35pt}}%
+  \hfil\PatinaPaperweight\hfil}
+\end{document}
