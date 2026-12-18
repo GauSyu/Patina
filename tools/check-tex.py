@@ -19,6 +19,14 @@ CASES = {
     'existing-links': (r'''\usepackage[hidelinks]{hyperref}
 \usepackage[links]{patina}''', LINK),
     'default-palette': (r'\usepackage{patina}', SAMPLE),
+    'manual-no-art': (r'\usepackage[identity]{patina}', r'''
+\setbox0=\hbox{\PatinaPaperweight[3cm]\PatinaPaperweight}
+\ifdim\wd0>0pt \errmessage{Missing mark occupied space}\fi
+Text.'''),
+    'manual-path': (r'\usepackage[identity]{patina}\graphicspath{{art/}}', r'''
+\setbox0=\hbox{\PatinaPaperweight[3cm]}
+\ifdim\wd0<2.9cm \errmessage{Local artwork was skipped}\fi
+\box0'''),
     'basic-colour': (r'\usepackage{color}\usepackage[color]{patina}', SAMPLE),
     'table': (r'''\usepackage[table,dvipsnames]{xcolor}
 \definecolor{patina-primary}{HTML}{773355}
@@ -43,6 +51,13 @@ def check(engine, name, preamble, body, cls='article', options=''):
         shutil.copyfile(STYLE, path / STYLE.name)
         if name.endswith('-native'):
             shutil.copyfile(STYLE.with_name('paperweight.pdf'), path/'paperweight.pdf')
+        if name == 'manual-path':
+            (path/'art').mkdir()
+            shutil.copyfile(STYLE.with_name('paperweight.pdf'), path/'art'/'paperweight.pdf')
+        if name.endswith('-no-art'):
+            # Exercise a partial installation even on a host with Patina installed.
+            preamble = (r'\makeatletter\def\patina@installedart{patina-absent.pdf}\makeatother'
+                        + '\n' + preamble)
         (path / 'test.tex').write_text(
             '\n'.join([r'\documentclass['+options+']{'+cls+'}', preamble, r'\begin{document}',
                        body, r'\end{document}']), encoding='utf8')
@@ -61,6 +76,9 @@ def check(engine, name, preamble, body, cls='article', options=''):
                     raise SystemExit(f'{engine} / {name} did not settle the page endings')
         if run.returncode or not (path / 'test.pdf').is_file():
             raise SystemExit(f'{engine} / {name}\n' + run.stdout.decode(errors='replace')[-1500:])
+        log = (path/'test.log').read_text(errors='replace')
+        if log.count('Package patina Warning: Missing ') != int(name.endswith('-no-art')):
+            raise SystemExit(f'{engine} / {name}: unexpected paperweight warning count')
 
 
 
@@ -203,6 +221,16 @@ def check_hosts(engine):
             if cls == 'elegantbook':
                 options += ',oneside,openany'
             check(engine, cls+'-native', pre, text, cls, options)
+            check(engine, cls+'-no-art', pre + r'''
+\makeatletter
+\ifnum\patina@pages=1\else\errmessage{Lost navigation}\fi
+\ifnum\patina@paperweight=0\else\errmessage{Missing mark still active}\fi
+\makeatother''', text, cls, options)
+            check(engine, cls+'-only-mark-no-art', r'''
+\usepackage[paperweight]{patina}
+\makeatletter
+\ifnum\patina@pages=0\else\errmessage{Unexpected page hooks}\fi
+\makeatother''', text, cls, options)
 
 
 if __name__ == '__main__':

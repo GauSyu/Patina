@@ -1,7 +1,21 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{patina-identity}[2026/12/13 Patina paperweight]
+\ProvidesPackage{patina-identity}[2026/12/18 Patina paperweight]
 \RequirePackage{graphicx}
+% A project-local copy (including a monochrome illustration) takes priority.
+% The distribution installs only the prefixed filename. Match graphicx's path.
+\providecommand{\patina@installedart}{patina-paperweight.pdf}
+\def\patina@ifart#1#2{%
+  \begingroup
+  \let\input@path\Ginput@path
+  \IfFileExists{./paperweight.pdf}%
+    {\def\patina@artfile{./paperweight.pdf}}%
+    {\let\patina@artfile\patina@installedart}%
+  \IfFileExists{\patina@artfile}{#1\endgroup}{\endgroup\patina@warnart#2}}
+\def\patina@warnart{%
+  \PackageWarningNoLine{patina}{Missing \patina@installedart. Skipping the mark.\MessageBreak
+    Install the artwork or supply a local paperweight.pdf}%
+  \global\let\patina@warnart\relax}
 % The host places the artwork. Remove the bottom inset down to its flat base.
 \newcommand{\PatinaPaperweight}[1][.30\linewidth]{%
-  \includegraphics[width=#1,trim=0 1.5bp 0 0]{paperweight.pdf}}
+  \patina@ifart{\includegraphics[width=#1,trim=0 1.5bp 0 0]{\patina@artfile}}{}}
 \endinput

@@ -83,6 +83,6 @@ If your paper uses `hyperref` with `colorlinks` enabled, put [patina.sty](tex/pa
 
 **GauSyu · 铜华 Patina**　[许可范围与样品出处 · Terms and sources](LICENSE.md)
 
-代码、模板和配色数据采用 [MIT 许可](LICENSES/MIT.txt)。设计说明、原创图示和学术样品采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)。镇纸与图标可随铜华模板、改编模板及用它们制作的作品一同分发。作者保留卷首图、题诗及其英译的全部权利。
+代码、模板和配色数据采用 [MIT 许可](LICENSES/MIT.txt)。设计说明、原创图示、学术样品和[彩色铜鱼镇纸](web/paperweight.svg)采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)。镇纸与图标也可按随附许可用于铜华模板、改编模板及用它们制作的作品。作者保留卷首图、题诗及其英译的全部权利。
 
-The [MIT License](LICENSES/MIT.txt) covers code, templates and colour data. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers the design guide, original illustrations and academic examples. You may distribute the paperweight and icons as part of Patina templates, adaptations of those templates and works made with them. The author reserves all rights to the opening image, the poem and its English translation.
+The [MIT License](LICENSES/MIT.txt) covers code, templates and colour data. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers the design guide, original illustrations, academic examples and the [colour vector paperweight](web/paperweight.svg). The separate permission for the paperweight and icons in Patina templates, their adaptations and finished works made with them also remains available. The author reserves all rights to the opening image, the poem and its English translation.

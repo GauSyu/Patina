@@ -154,9 +154,9 @@ Change `elegantnote` to `elegantbook` for chapters. The example adds `oneside,op
 | `paperweight` | 在有余白的竖版末页自动放镇纸。 / Place the mark on a spacious final portrait page. |
 | `identity` | 提供手动放置命令 `\PatinaPaperweight`。 / Provide the manual placement command. |
 
-`navigation` 和 `paperweight` 都可单独使用，也可以加到 `reading`。原稿已在左页脚排有内容时，省去 `navigation`。自动镇纸需要同目录中的 [paperweight.pdf](../tex/paperweight.pdf)。用 `latexmk -xelatex` 编译到引用稳定。每个编号章（包括编号附录）收尾一次，独立笔记只在篇末收尾。镇纸宽为正文区的 30%，底面贴在正文区下沿的细线上。末页排满、带脚注或页底浮图时省去镇纸。横页、空白页和局部编译（`\includeonly`）也省去镇纸。
+`navigation` 和 `paperweight` 都可单独使用，也可以加到 `reading`。原稿已在左页脚排有内容时，省去 `navigation`。完整安装使用 `patina-paperweight.pdf`。从仓库直接复制文件时，将 [paperweight.pdf](../tex/paperweight.pdf) 放在主文件旁。用 `latexmk -xelatex` 编译到引用稳定。每个编号章（包括编号附录）收尾一次，独立笔记只在篇末收尾。镇纸宽为正文区的 30%，底面贴在正文区下沿的细线上。末页排满、带脚注或页底浮图时省去镇纸。横页、空白页和局部编译（`\includeonly`）也省去镇纸。
 
-Use `navigation` or `paperweight` alone or alongside `reading`. Omit `navigation` if your left footer is in use. Keep [paperweight.pdf](../tex/paperweight.pdf) beside the main file and let `latexmk -xelatex` finish all passes. Each numbered chapter, including an appendix, closes once. A standalone note closes only at its end. The mark spans 30% of the text width and rests on a rule at the bottom of the text area. Full pages, footnotes, bottom floats, landscape pages, blank pages and partial builds (`\includeonly`) suppress the mark.
+Use `navigation` or `paperweight` alone or alongside `reading`. Omit `navigation` if your left footer is in use. A full installation includes `patina-paperweight.pdf`. If copying files from this repository, place [paperweight.pdf](../tex/paperweight.pdf) beside the main file. Let `latexmk -xelatex` finish all passes. Each numbered chapter, including an appendix, closes once. A standalone note closes only at its end. The mark spans 30% of the text width and rests on a rule at the bottom of the text area. Full pages, footnotes, bottom floats, landscape pages, blank pages and partial builds (`\includeonly`) suppress the mark.
 
 **网页 · Web**　[网页文章](../web/article.html#pond)可连续滚动，也可直接链接到一节。镇纸居中压在页脚线上，PDF 与大屏网页宽度为线长的 **30%**，手机网页为 **三分之一**。投稿稿件省去镇纸。
 
@@ -354,9 +354,9 @@ Use any combination of `color`, `body`, `math` and `identity` with `--without` i
 
 `reading` pairs XCharter with NewTX Charter. The plain `typography,math` combination pairs Termes X with NewTX. The Elegant examples use `math=cm` to let Patina choose math fonts. Existing `unicode-math`, `newtxmath`, `mathalpha` or `eulervm` setups take priority. For other math setups use `math=false`. With XeLaTeX, `typography` includes Chinese by default. Use `cjk=false` to retain the current Chinese faces or `cjk` alone to set only those faces.
 
-**镇纸 · Paperweight**　使用 `identity` 时，在主文件旁放置 [paperweight.pdf](../tex/paperweight.pdf)，在所需位置写 `\PatinaPaperweight`。网页将 [paperweight.svg](../web/paperweight.svg) 与样式表放在一起，在[篇末](../web/post.html#end)放置 `<div class="paperweight" aria-hidden="true"></div>`。位置由文档决定。
+**镇纸 · Paperweight**　启用 `identity` 后，在所需位置写 `\PatinaPaperweight`。主文件旁的 [paperweight.pdf](../tex/paperweight.pdf) 优先于发行包的图稿。两者都找不到时只警告一次，省去图稿。网页将 [paperweight.svg](../web/paperweight.svg) 与样式表放在一起，在[篇末](../web/post.html#end)放置 `<div class="paperweight" aria-hidden="true"></div>`。位置由文档决定。
 
-For `identity`, place [paperweight.pdf](../tex/paperweight.pdf) beside the main file and use `\PatinaPaperweight` where needed. On the web, keep [paperweight.svg](../web/paperweight.svg) beside the stylesheet and insert `<div class="paperweight" aria-hidden="true"></div>` at the [end of the article](../web/post.html#end). The document controls placement.
+With `identity`, use `\PatinaPaperweight` where needed. A local [paperweight.pdf](../tex/paperweight.pdf) takes precedence over the installed artwork. If neither file is present, Patina warns once and skips the mark. On the web, keep [paperweight.svg](../web/paperweight.svg) beside the stylesheet and insert `<div class="paperweight" aria-hidden="true"></div>` at the [end of the article](../web/post.html#end). The document controls placement.
 
 ### 中文字体与阅读距离 · Chinese type by viewing distance
 

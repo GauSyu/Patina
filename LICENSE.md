@@ -31,9 +31,13 @@ The [MIT License](LICENSES/MIT.txt) covers scripts, styles, editable templates, 
 
 ## 铜鱼镇纸与网页图标 · Paperweight and site icons
 
-可在铜华模板、改编模板及用它们制作的作品中保留、缩放、展示和随附分发镇纸与图标，也可移除。此项许可不涵盖将图案提取后独立再利用。
+彩色铜鱼镇纸的[矢量原图](https://github.com/GauSyu/Patina/blob/main/web/paperweight.svg)与[对应 PDF](https://github.com/GauSyu/Patina/blob/main/tex/paperweight.pdf)另可按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 使用，包括独立使用与改编。LaTeX 发行包中的 `patina-paperweight.svg` 和 `patina-paperweight.pdf` 与上述两份文件内容相同。署名用 GauSyu《铜华 · Patina》，附许可链接并注明改动。这项授权仅适用于这幅彩色矢量图。
 
-You may retain, resize, display and distribute the paperweight and site icons as part of Patina templates, adaptations of those templates and finished works made with them. You may also remove them. This permission does not cover reuse of the artwork on its own.
+The [colour vector paperweight](https://github.com/GauSyu/Patina/blob/main/web/paperweight.svg) and its [PDF rendering](https://github.com/GauSyu/Patina/blob/main/tex/paperweight.pdf) are also available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), including for independent use and adaptation. The LaTeX distribution supplies identical files named `patina-paperweight.svg` and `patina-paperweight.pdf`. Credit GauSyu, *Patina*, link the licence and indicate changes. This additional licence applies only to the colour vector artwork.
+
+原有随附许可继续适用。可在铜华模板、改编模板及用它们制作的作品中保留、缩放、展示和随附分发镇纸与图标，也可移除。随附许可本身不涵盖将图案提取后独立再利用。
+
+The original permission remains available. You may retain, resize, display and distribute the paperweight and site icons as part of Patina templates, adaptations of those templates and finished works made with them. You may also remove them. This permission by itself does not cover reuse of the artwork on its own.
 
 ## 卷首图与题诗 · Opening image and poem
 
